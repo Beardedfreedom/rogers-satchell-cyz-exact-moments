@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these theorems, proofs, or code, please cite as below."
+title: "Exact Closed-Form Moments of the Rogers-Satchell Estimator, Its Apery and zeta(5) Drift Curvature, and the Exact Non-Negative Distribution-Free Correlated Yang-Zhang (CYZ) Volatility Theorem"
+authors:
+  - family-names: Sanders
+    given-names: Steven
+    affiliation: "Universal Dojo Mathematical Research Lab"
+date-released: 2026-12-08
+version: "1.0.0"
+license: MIT
+keywords:
+  - Rogers-Satchell volatility estimator
+  - Yang-Zhang volatility estimator
+  - Apery constant zeta(3)
+  - Girsanov theorem
+  - stochastic volatility
+abstract: "Exact closed-form derivations of Var(RS_1(0)) = 1 - 4 ln 2 + (7/4) zeta(3), exact drift curvature (31/16) zeta(5) - (7/8) zeta(3) - (4/3) ln 2, Model A simplex-breaking control variates, and the exact non-negative distribution-free Correlated Yang-Zhang (CYZ) volatility estimator, verified symbolically, via Student-t3 Monte Carlo, and across 86,450 US market windows."
+notes: "Developed by Steven Sanders in collaboration with Antigravity (Google DeepMind), Session ID 9ae37a1e-0df8-4860-9e42-fdfbb16278b7."
