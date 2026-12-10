@@ -1,6 +1,7 @@
 {
   "metadata": {
-    "authors": "Steven Sanders in collaboration with Antigravity (Google DeepMind)",
+    "author": "Steven Sanders (Universal Dojo Mathematical Research Lab)",
+    "ai_assistance": "Antigravity (Google DeepMind) for verification scripting & drafting; OpenAI Codex CLI (gpt-6.2-sol) & Anthropic Claude Code CLI (claude-opus-5-5) for pre-submission automated checks",
     "session_id": "9ae37a1e-0df8-4860-9e42-fdfbb16278b7"
   },
   "constants_50d": {
@@ -1226,6 +1227,71 @@
     "max_hybrid_dec_diff_mu_le_8": 3.614778677282858e-17,
     "dense_grid_1601_max_binary64_err": 7.500627735193206e-17,
     "dense_grid_1601_worst_mu": 2.345,
+    "dense_grid_1601_fsum_max_err": 7.500627735193206e-17,
+    "dense_grid_1601_fsum_worst_mu": 2.345,
+    "prop31_imaginary_axis_checks": [
+      {
+        "y": 8,
+        "scaled_val": -17.70629515115455,
+        "diff_from_minus16": -1.7062951511545503
+      },
+      {
+        "y": 20,
+        "scaled_val": -16.45598867360409,
+        "diff_from_minus16": -0.45598867360409007
+      },
+      {
+        "y": 100,
+        "scaled_val": -16.01601794318026,
+        "diff_from_minus16": -0.016017943180260674
+      }
+    ],
+    "thm4_strict_tail_bounds": [
+      {
+        "mu": 1.8,
+        "n_max": 3001,
+        "residual": 5.858288338758674e-22,
+        "strict_upper_bound": 5.858294290754027e-22,
+        "ratio": 0.999998984005402
+      },
+      {
+        "mu": 3.0,
+        "n_max": 1201,
+        "residual": 7.980672648655143e-21,
+        "strict_upper_bound": 7.98073117887263e-21,
+        "ratio": 0.9999926660582628
+      },
+      {
+        "mu": 5.5,
+        "n_max": 201,
+        "residual": 8.610216613063515e-21,
+        "strict_upper_bound": 8.613574266320219e-21,
+        "ratio": 0.9996101904792493
+      }
+    ],
+    "thm3_complex_half_plane_checks": [
+      {
+        "mu": "(2+0j)",
+        "re_mu2": 4.0,
+        "abs_e5": 0.0012609713256404448,
+        "bound": 0.005864278485214007,
+        "ratio": 0.21502582607899937
+      },
+      {
+        "mu": "(2+2j)",
+        "re_mu2": 0.0,
+        "abs_e5": 0.004290663170892157,
+        "bound": 0.04,
+        "ratio": 0.10726657927230393
+      },
+      {
+        "mu": "(2+1j)",
+        "re_mu2": 3.0,
+        "abs_e5": 0.001696311993123644,
+        "bound": 0.009477110347284871,
+        "ratio": 0.17899042334245122
+      }
+    ],
     "hybrid_decimal_audit": {
       "1.8": {
         "hybrid": 0.4032579669613428,
@@ -1427,12 +1493,12 @@
       }
     ],
     "benchmark": {
-      "hybrid_us_per_call": 20.25745646096766,
-      "hybrid_us_std": 5.042895116764349,
-      "gl_precomputed_56x120_us_per_call": 11602.912633679807,
-      "gl_precomputed_56x120_us_std": 507.8825350790162,
+      "hybrid_us_per_call": 18.490292131900787,
+      "hybrid_us_std": 4.888226423082859,
+      "gl_precomputed_56x120_us_per_call": 11107.231175992638,
+      "gl_precomputed_56x120_us_std": 396.9322456231768,
       "gl_56x120_vs_hybrid_diff_at_mu3_5": 2.3148150063434514e-14,
-      "speedup_factor": 572.7724335005461,
+      "speedup_factor": 600.7060946770895,
       "environment": {
         "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
         "machine": "arm64",

@@ -2,120 +2,119 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Closed-Form Three-Binomial Odd-Zeta Laws, Elementary Möbius–IBP Proof, and Real-Drift μ⁻⁴ Asymptotic Termination for Rogers–Satchell Variance</title>
+<title>An Elementary Möbius–IBP Proof, Closed-Form Three-Binomial Odd-Zeta Resummation, and Exact Finite-Tail Bounds for Drifted Rogers–Satchell Variance</title>
 <style>
-  @page { size: letter; margin: 0.68in 0.72in; }
+  @page { size: letter; margin: 0.66in 0.70in; }
   body {
     font-family: Georgia, "Times New Roman", serif;
     color: #111827;
-    line-height: 1.44;
-    font-size: 9.9pt;
-    max-width: 730px;
+    line-height: 1.42;
+    font-size: 9.7pt;
+    max-width: 735px;
     margin: 0 auto;
     background: #ffffff;
   }
-  header.title-block { text-align: center; margin-bottom: 14px; border-bottom: 1.5px solid #1e293b; padding-bottom: 11px; }
-  h1 { font-size: 14.2pt; line-height: 1.24; margin: 0 0 8px; font-weight: bold; }
-  .authors { font-size: 10.2pt; margin-bottom: 3px; }
-  .collab { font-size: 9.2pt; color: #334155; font-style: italic; }
-  .meta-line { font-size: 8.6pt; color: #475569; margin-top: 5px; }
+  header.title-block { text-align: center; margin-bottom: 13px; border-bottom: 1.5px solid #1e293b; padding-bottom: 10px; }
+  h1 { font-size: 13.8pt; line-height: 1.24; margin: 0 0 7px; font-weight: bold; }
+  .authors { font-size: 10.1pt; margin-bottom: 3px; }
+  .collab { font-size: 9.0pt; color: #334155; font-style: italic; }
+  .meta-line { font-size: 8.4pt; color: #475569; margin-top: 4px; }
   .abstract {
     background: #f8fafc; border-left: 3px solid #1e293b;
-    padding: 9px 13px; margin: 12px 0 14px; font-size: 9.2pt;
+    padding: 8px 12px; margin: 11px 0 13px; font-size: 9.0pt;
   }
   h2 {
-    font-size: 11.2pt; margin: 15px 0 7px; border-bottom: 0.75px solid #cbd5e1;
+    font-size: 10.8pt; margin: 14px 0 6px; border-bottom: 0.75px solid #cbd5e1;
     padding-bottom: 2px; text-transform: uppercase; letter-spacing: 0.03em;
     break-after: avoid; page-break-after: avoid;
   }
-  h3 { font-size: 10pt; margin: 10px 0 5px; color: #1e293b; break-after: avoid; page-break-after: avoid; }
   .thm {
     border: 1px solid #cbd5e1; background: #fcfcfd;
-    padding: 8px 11px; margin: 9px 0; border-radius: 3px;
+    padding: 7px 11px; margin: 8px 0; border-radius: 3px;
     page-break-inside: avoid;
   }
   .thm-title { font-weight: bold; color: #0f172a; }
   .eq {
     text-align: center; font-family: "Times New Roman", Georgia, serif;
-    font-size: 9.4pt; margin: 7px 0; font-style: italic;
+    font-size: 9.3pt; margin: 6px 0; font-style: italic;
     display: flex; align-items: center; justify-content: center; gap: 8px;
   }
   .eq-body { flex: 1; text-align: center; }
-  .eq-num { font-style: normal; font-size: 8.6pt; color: #475569; min-width: 32px; text-align: right; }
+  .eq-num { font-style: normal; font-size: 8.5pt; color: #475569; min-width: 32px; text-align: right; }
   .frac {
     display: inline-flex; flex-direction: column; align-items: center;
-    vertical-align: middle; margin: 0 2px; font-size: 85%; line-height: 1.05;
+    vertical-align: middle; margin: 0 2px; font-size: 84%; line-height: 1.04;
     white-space: nowrap;
   }
-  .nowrap { white-space: nowrap; }
-  .nom { text-transform: none; }
   .frac > span:first-child { border-bottom: 1px solid #111827; padding: 0 3px 1px; }
   .frac > span:last-child { padding: 1px 3px 0; }
   .sumwrap {
     display: inline-flex; flex-direction: column; align-items: center;
     vertical-align: middle; margin: 0 3px; line-height: 1.0;
   }
-  .sum-lim { font-size: 72%; font-style: normal; }
-  .sum-sym { font-size: 135%; font-style: normal; }
+  .sum-lim { font-size: 70%; font-style: normal; }
+  .sum-sym { font-size: 132%; font-style: normal; }
+  .nowrap { white-space: nowrap; }
+  .nom { text-transform: none; }
   .proof-end { float: right; font-style: normal; }
-  p { margin: 5px 0 7px; }
-  ol, ul { margin: 5px 0 7px; padding-left: 20px; }
-  li { margin-bottom: 3px; }
-  table { width: 100%; border-collapse: collapse; margin: 9px 0 12px; font-size: 8.2pt; page-break-inside: avoid; }
-  th, td { border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 4px 5px; text-align: left; }
+  p { margin: 5px 0 6px; }
+  ol, ul { margin: 4px 0 6px; padding-left: 20px; }
+  li { margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 11px; font-size: 8.1pt; page-break-inside: avoid; }
+  th, td { border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 3.5px 5px; text-align: left; }
   th { background: #f1f5f9; font-weight: bold; }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-  figure { margin: 10px 0; text-align: center; page-break-inside: avoid; }
+  figure { margin: 9px 0; text-align: center; page-break-inside: avoid; }
   figure img { width: 100%; border-radius: 4px; border: 1px solid #cbd5e1; }
-  figcaption { font-size: 8.4pt; color: #475569; margin-top: 4px; text-align: left; }
-  .ack { font-size: 8.9pt; background: #f8fafc; padding: 9px 11px; border: 1px solid #cbd5e1; margin-top: 12px; page-break-inside: avoid; }
-  .refs { font-size: 8.6pt; line-height: 1.38; }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 88%; background: #f1f5f9; padding: 0 3px; border-radius: 2px; }
+  figcaption { font-size: 8.2pt; color: #475569; margin-top: 4px; text-align: left; }
+  .ack { font-size: 8.7pt; background: #f8fafc; padding: 8px 11px; border: 1px solid #cbd5e1; margin-top: 11px; page-break-inside: avoid; }
+  .refs { font-size: 8.4pt; line-height: 1.36; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 86%; background: #f1f5f9; padding: 0 3px; border-radius: 2px; }
 </style>
 </head>
 <body>
 <header class="title-block">
-  <h1>Closed-Form Three-Binomial Odd-Zeta Laws, Elementary M&ouml;bius&ndash;IBP Proof, and Real-Drift &mu;<sup>&minus;4</sup> Asymptotic Termination for Rogers&ndash;Satchell Variance</h1>
+  <h1>An Elementary M&ouml;bius&ndash;IBP Proof, Closed-Form Three-Binomial Odd-Zeta Resummation, and Exact Finite-Tail Bounds for Drifted Rogers&ndash;Satchell Variance</h1>
   <div class="authors"><strong>Steven Sanders</strong> &middot; Universal Dojo Mathematical Research Lab</div>
-  <div class="collab">In collaboration with <strong>Antigravity (Google DeepMind)</strong> &middot; Session ID <code>9ae37a1e-0df8-4860-9e42-fdfbb16278b7</code> &middot; December 2026</div>
-  <div class="meta-line"><strong>MSC 2020:</strong> 60J65, 60G40, 11M06, 62P05, 91G70 &nbsp;|&nbsp; <strong>JEL:</strong> C13, C58, G12 &nbsp;|&nbsp; <strong>Keywords:</strong> Rogers&ndash;Satchell estimator, Yang&ndash;Zhang &alpha;(&mu;), Fiszeder&ndash;Perczak series, odd zeta values, asymptotic termination</div>
+  <div class="collab">December 2026 &middot; Revision <code>v2.1.0</code></div>
+  <div class="meta-line"><strong>MSC 2020:</strong> 60J65, 60G40, 11M06, 62P05, 91G70 &nbsp;|&nbsp; <strong>JEL:</strong> C13, C58, G12 &nbsp;|&nbsp; <strong>Keywords:</strong> Rogers&ndash;Satchell estimator, Yang&ndash;Zhang &alpha;(&mu;), Fiszeder&ndash;Perczak series, odd zeta values, Euler&ndash;Maclaurin finite-tail bounds</div>
 </header>
 
 <div class="abstract">
-  <strong>Abstract.</strong> Perczak and Fiszeder (<em>Statistical Review</em>, March 2013, eqs. 15&ndash;22, 54) and Fiszeder and Perczak (<em>Statistica Neerlandica</em> <strong>67</strong>, Nov 2013, 456&ndash;481) derived exact Taylor coefficients <em>c</em><sub>0</sub>, <em>c</em><sub>2</sub>, <em>c</em><sub>4</sub>, <em>c</em><sub>6</sub>, <em>c</em><sub>8</sub> and finite odd-zeta/exponential series representations (eqs. 25, D5, B2, B4&ndash;B10) for the <strong>variance</strong> of the drifted unit-variance Rogers&ndash;Satchell estimator <em>RS</em><sub>1</sub>(&mu;), which algebraically recombine into an odd-integer series (Theorem 1). Building on Rogers &amp; Satchell (1991), Perczak &amp; Fiszeder (2013), Fiszeder &amp; Perczak (2013), and Sanders &amp; Antigravity (2026), we establish four structural, asymptotic, and algorithmic results:
+  <strong>Abstract.</strong> Perczak and Fiszeder (<em>Statistical Review</em>, March 2013, eqs. 15&ndash;22, 54, 55) and Fiszeder and Perczak (<em>Statistica Neerlandica</em> <strong>67</strong>, Nov 2013 / online Aug 2013, eqs. 25, D5, B2, B4&ndash;B10) derived exact small-drift Taylor coefficients <em>c</em><sub>0</sub>&ndash;<em>c</em><sub>8</sub> and auxiliary odd-zeta/exponential series representations for the variance of the drifted unit-variance Rogers&ndash;Satchell estimator <em>RS</em><sub>1</sub>(&mu;), together with all-orders auxiliary sums in their Appendix B. Building on both 2013 papers, we present four self-contained analytical and numerical refinements:
   <ol>
-    <li><strong>Elementary M&ouml;bius&ndash;IBP Proof (Theorem 1):</strong> Direct three-step M&ouml;bius linearization and finite integration by parts with zero integral remainder proves the unified odd-integer variance series directly from the two-barrier Girsanov&ndash;reflection integral for every &mu; &isin; &#8450;\{0}.</li>
-    <li><strong>All-Orders Odd-Zeta Purity &amp; 3-Binomial Formula (Theorem 2):</strong> While <em>c</em><sub>0</sub> and <em>c</em><sub>2</sub> retain ln 2 and rationals, for <strong>every</strong> <em>m</em> &ge; 2 every rational constant, ln 2, and even zeta value &zeta;(2<em>j</em>) cancels identically, leaving <em>c</em><sub>2<em>m</em></sub> = &Sigma;<sub><em>j</em>=1..<em>m</em>+1</sub> &gamma;<sub><em>m,j</em></sub> &lambda;(2<em>j</em>+1) with an explicit 3-binomial weight law &gamma;<sub><em>m,j</em></sub> and exact <em>n</em>=1 sum-rule nullification &Sigma;<sub><em>j</em></sub> &gamma;<sub><em>m,j</em></sub> = 0.</li>
-    <li><strong>Real-Drift &mu;<sup>&minus;4</sup> Asymptotic Termination (Theorem 3 &amp; Remark 5.1):</strong> For <strong>real</strong> &mu; &isin; &#8477; (|&mu;| &ge; 2), every O(&mu;<sup>&minus;2<em>r</em></sup>) term for <em>r</em> &ge; 3 vanishes identically, leaving <em>R</em>(&mu;) = (1/216 + 1/(4&mu;<sup>2</sup>) &minus; 9/(32&mu;<sup>4</sup>))exp(&minus;4&mu;<sup>2</sup>/9) + <em>E</em><sub>5</sub>(&mu;) with |<em>E</em><sub>5</sub>(&mu;)| &le; 0.04 exp(&minus;12&mu;<sup>2</sup>/25) (whereas on the imaginary axis, lim<sub><em>y</em>&rarr;&infin;</sub> <em>y</em><sup>6</sup><em>e</em><sup>&minus;<em>y</em><sup>2</sup>/2</sup><em>F</em>(<em>iy</em>) = &minus;16, with <em>F</em>(8<em>i</em>) &approx; &minus;5.3335&times;10<sup>9</sup>). This yields &alpha;(&mu;) = 3/2 &minus; 1/(2&mu;<sup>2</sup>) + 1/(2&mu;<sup>4</sup>) + O(<em>e</em><sup>&minus;4&mu;<sup>2</sup>/9</sup>) for Yang&ndash;Zhang (2000).</li>
-    <li><strong>Two-Term-Tail Hybrid Evaluator (Corollary 5.1 &amp; Section 6):</strong> Pairing Theorem 1 with the Euler&ndash;Maclaurin <em>L</em><sup>&minus;2</sup>+<em>L</em><sup>&minus;4</sup> tail gives a uniform truncation bound &lt; 8.63&times;10<sup>&minus;21</sup>, max binary64 error <code>7.50e-17</code> across the tested 1,601-point grid on [0, 8], and <code>20.26 &plusmn; 5.04 us/eval</code> vs. <code>11.60 &plusmn; 0.51 ms/eval</code> for a tested 56&times;56 2D Gauss&ndash;Legendre baseline (<code>573&times;</code> faster), with direct-series remainder <em>R</em>(8) = 3.769263&times;10<sup>&minus;15</sup>.</li>
+    <li><strong>Elementary M&ouml;bius&ndash;IBP Proof (Theorem 1):</strong> Direct three-step M&ouml;bius linearization and finite integration by parts with zero integral remainder yields the unified odd-integer series <em>F</em>(&mu;) directly from Lemma 1; <em>F</em>(&mu;) extends to an entire even function on &#8450; agreeing with Var(<em>RS</em><sub>1</sub>(&mu;)) on &#8477;, with a removable singularity at &mu; = 0 in (3.1).</li>
+    <li><strong>Closed-Form Three-Binomial Resummation (Theorem 2):</strong> Resumming <em>F</em>(&mu;) yields <em>c</em><sub>2<em>m</em></sub> = &Sigma;<sub><em>j</em>=1..<em>m</em>+1</sub> &gamma;<sub><em>m,j</em></sub> &lambda;(2<em>j</em>+1) for all <em>m</em> &ge; 2 via [(1&minus;<em>z</em>)<sup><em>m</em>&minus;2</sup><em>p<sub>m</sub></em>(<em>z</em>)]<sub><em>z</em>=1</sub> = 0, showing <em>c</em><sub>2<em>m</em></sub> &isin; span<sub>&#8474;</sub>{&lambda;(2<em>j</em>+1)} without claiming irrationality or linear independence of odd zeta values.</li>
+    <li><strong>Half-Plane Bounds &amp; Imaginary-Axis Growth (Theorem 3, Corollary 3.1 &amp; Proposition 3.1):</strong> Separating <em>n</em>=3 proves |<em>E</em><sub>5</sub>(&mu;)| &le; 0.04 exp(&minus;12 Re(&mu;<sup>2</sup>)/25) for |&mu;| &ge; 2, Re(&mu;<sup>2</sup>) &ge; 0 (yielding O(&mu;<sup>&minus;2<em>r</em></sup>) termination along fixed rays Re(&mu;<sup>2</sup>) &gt; 0), while on the imaginary axis <em>y</em><sup>6</sup><em>e</em><sup>&minus;<em>y</em><sup>2</sup>/2</sup><em>F</em>(<em>iy</em>) = &minus;16 &minus; 160<em>y</em><sup>&minus;2</sup> + <em>O</em>(<em>y</em><sup>&minus;4</sup>) rigorously as <em>y</em> &rarr; &infin;.</li>
+    <li><strong>Exact Finite-Tail Telescoping Bound (Theorem 4):</strong> Exact telescoping isolates <em>T<sub>N</sub></em><sup>(2)</sup>(&mu;) and proves 0 &lt; &Sigma;<sub>odd <em>n</em>&gt;<em>N</em></sub> <em>S<sub>n</sub></em>(&mu;) &minus; <em>T<sub>N</sub></em><sup>(2)</sup>(&mu;) &lt; (13/6) exp(&minus;&mu;<sup>2</sup>(1&minus;<em>L</em><sup>&minus;2</sup>)/2) / [(1&minus;<em>L</em><sup>&minus;2</sup>)<sup>4</sup> <em>L</em><sup>6</sup>] for every real &mu; &ne; 0 and odd <em>N</em><sub>max</sub> &ge; 3 (<em>L</em> = <em>N</em><sub>max</sub>+1).</li>
   </ol>
 </div>
 
 <h2>1. Introduction &amp; Relationship to Prior Literature</h2>
-<p>Let <em>W<sub>t</sub></em><sup>(&mu;)</sup> = <em>W<sub>t</sub></em> + &mu;<em>t</em> (0 &le; <em>t</em> &le; 1) denote Brownian motion with normalized drift &mu; &isin; &#8477;, running maximum <em>M</em><sub>1</sub> = sup<sub>0&le;<em>t</em>&le;1</sub> <em>W<sub>t</sub></em><sup>(&mu;)</sup>, and minimum <em>m</em><sub>1</sub> = inf<sub>0&le;<em>t</em>&le;1</sub> <em>W<sub>t</sub></em><sup>(&mu;)</sup>. The single-period Rogers&ndash;Satchell (1991) estimator is <em>RS</em><sub>1</sub>(&mu;) := <em>M</em><sub>1</sub>(<em>M</em><sub>1</sub> &minus; <em>W</em><sub>1</sub><sup>(&mu;)</sup>) + <em>m</em><sub>1</sub>(<em>m</em><sub>1</sub> &minus; <em>W</em><sub>1</sub><sup>(&mu;)</sup>) = (<em>E</em><sub>+</sub> + <em>E</em><sub>&minus;</sub>)/2 with E[<em>RS</em><sub>1</sub>(&mu;)] = 1 identically, so Var(<em>RS</em><sub>1</sub>(&mu;)) = E<sub>&mu;</sub>[<em>RS</em><sub>1</sub><sup>2</sup>] &minus; 1.</p>
-<p>In foundational work overlooked in Sanders &amp; Antigravity (2026), <strong>Perczak &amp; Fiszeder (2013)</strong> and <strong>Fiszeder &amp; Perczak (2013)</strong> computed exact small-drift variance Taylor coefficients through <em>c</em><sub>8</sub> (eq. 25, recovering <em>c</em><sub>0</sub> and <em>c</em><sub>2</sub>) alongside auxiliary exponential-series formulas (eqs. 15&ndash;22, 54; D5, B2, B4&ndash;B10) whose rational combinations recombine into (3.1). Building on those results, our distinctive contributions are: (1) a self-contained elementary M&ouml;bius&ndash;IBP derivation of (3.1); (2) the closed-form 3-binomial law &gamma;<sub><em>m,j</em></sub> and <em>n</em>=1 sum-rule proof for all <em>m</em> &ge; 2; (3) the explicit real-drift bound |<em>E</em><sub>5</sub>(&mu;)| &le; 0.04 exp(&minus;12&mu;<sup>2</sup>/25) and imaginary-axis growth limit &minus;16; and (4) the two-term-tail hybrid evaluator with uniform &lt; 8.63&times;10<sup>&minus;21</sup> truncation bound.</p>
+<p>Let <em>W<sub>t</sub></em><sup>(&mu;)</sup> = <em>W<sub>t</sub></em> + &mu;<em>t</em> (0 &le; <em>t</em> &le; 1) be Brownian motion with normalized drift &mu; &isin; &#8477;, running max <em>M</em><sub>1</sub>, and min <em>m</em><sub>1</sub>. For <em>RS</em><sub>1</sub>(&mu;) := <em>M</em><sub>1</sub>(<em>M</em><sub>1</sub>&minus;<em>W</em><sub>1</sub><sup>(&mu;)</sup>) + <em>m</em><sub>1</sub>(<em>m</em><sub>1</sub>&minus;<em>W</em><sub>1</sub><sup>(&mu;)</sup>) = (<em>E</em><sub>+</sub>+<em>E</em><sub>&minus;</sub>)/2, Rogers &amp; Satchell (1991) show E[<em>RS</em><sub>1</sub>(&mu;)] = 1 identically, so Var(<em>RS</em><sub>1</sub>(&mu;)) = E<sub>&mu;</sub>[<em>RS</em><sub>1</sub><sup>2</sup>] &minus; 1.</p>
+<p>In foundational work overlooked in our earlier preprint (Sanders, 2026), <strong>Perczak &amp; Fiszeder</strong> (<em>Statistical Review</em>, March 2013, pp. 39&ndash;62, eqs. 15&ndash;22, 54, 55) and <strong>Fiszeder &amp; Perczak</strong> (<em>Statistica Neerlandica</em> <strong>67</strong>, Nov 2013 / online Aug 2013, pp. 456&ndash;481) derived exact Taylor coefficients through <em>c</em><sub>8</sub> (eq. 25) and auxiliary exponential series (eqs. 15&ndash;22, 54; D5, B2, B4&ndash;B10) recombining into (3.1), alongside all-orders Appendix B sums (cf. eqs. 17&ndash;18 of March 2013). Our contributions are: (1) a self-contained M&ouml;bius&ndash;IBP proof of (3.1); (2) the 3-binomial resummation &gamma;<sub><em>m,j</em></sub> via [(1&minus;<em>z</em>)<sup><em>m</em>&minus;2</sup><em>p<sub>m</sub></em>(<em>z</em>)]<sub><em>z</em>=1</sub>=0; (3) the half-plane bound (5.2) and rigorous <em>y</em><sup>6</sup><em>e</em><sup>&minus;<em>y</em><sup>2</sup>/2</sup><em>F</em>(<em>iy</em>) = &minus;16 &minus; 160<em>y</em><sup>&minus;2</sup> + <em>O</em>(<em>y</em><sup>&minus;4</sup>) limit; and (4) the strict finite-tail telescoping Theorem 4.</p>
 
 <h2>2. Self-Contained Integral Representation (Lemma 1)</h2>
 <div class="thm">
-  <span class="thm-title">Lemma 1 (Exact Girsanov&ndash;Reflection Integral Representation).</span> For every &mu; &isin; &#8477; (extending to an entire even function <em>F</em>(&mu;) on &#8450;),
+  <span class="thm-title">Lemma 1 (Exact Girsanov&ndash;Reflection Integral Representation).</span> For every &mu; &isin; &#8477;, Var(RS<sub>1</sub>(&mu;)) = <em>F</em>(&mu;), where
   <div class="eq">
-    <div class="eq-body">Var(RS<sub>1</sub>(&mu;)) = 2 &Sigma;<sub><em>k</em>=1..&infin;</sub> [ <em>I</em><sub>1</sub>(<em>k</em>; &mu;) &minus; <em>I</em><sub>2</sub>(<em>k</em>; &mu;) ],</div>
+    <div class="eq-body"><em>F</em>(&mu;) := 2 &Sigma;<sub><em>k</em>=1..&infin;</sub> [ <em>I</em><sub>1</sub>(<em>k</em>; &mu;) &minus; <em>I</em><sub>2</sub>(<em>k</em>; &mu;) ],</div>
     <div class="eq-num">(2.1)</div>
   </div>
-  where <em>T</em> = {(<em>t, s</em>) : 0 &le; <em>t</em> &le; 1, &minus;<em>t</em> &le; <em>s</em> &le; 1&minus;<em>t</em>}, <em>I</em><sub>1</sub>(<em>k</em>;&mu;) = &#8748;<sub><em>T</em></sub> (2<em>t</em>+<em>s</em>)(2&minus;2<em>t</em>&minus;<em>s</em>) <em>g</em><sub>4</sub>(2<em>k</em>+<em>s</em>; <em>s</em>, &mu;) <em>ds dt</em>, <em>I</em><sub>2</sub>(<em>k</em>;&mu;) = &#8748;<sub><em>T</em></sub> (2<em>t</em>+<em>s</em>)(2&minus;2<em>t</em>&minus;<em>s</em>) <em>g</em><sub>4</sub>(2<em>k</em>+2<em>t</em>+<em>s</em>; <em>s</em>, &mu;) <em>ds dt</em>, and for <em>C</em> &gt; 0, <em>C</em> &ge; |<em>s</em>| (including <em>s</em> = 0 where <em>g</em><sub>4</sub>(<em>C</em>; 0, &mu;) = 3<em>e</em><sup>&minus;&mu;<sup>2</sup>/2</sup>/<em>C</em><sup>5</sup>, and extending by continuity at the sole corner <em>k</em>=1, (<em>t, s</em>)=(1, &minus;1) where <em>C</em> = 1 and <em>g</em><sub>4</sub>(1; &minus;1, &mu;) = 3 + 6&mu;<sup>2</sup> + &mu;<sup>4</sup>):
+  extends to an entire even function on &#8450;, with <em>T</em> = {(<em>t, s</em>) : 0 &le; <em>t</em> &le; 1, &minus;<em>t</em> &le; <em>s</em> &le; 1&minus;<em>t</em>}, <em>I</em><sub>1</sub>(<em>k</em>;&mu;) = &#8748;<sub><em>T</em></sub> (2<em>t</em>+<em>s</em>)(2&minus;2<em>t</em>&minus;<em>s</em>) <em>g</em><sub>4</sub>(2<em>k</em>+<em>s</em>; <em>s</em>, &mu;) <em>ds dt</em>, <em>I</em><sub>2</sub>(<em>k</em>;&mu;) = &#8748;<sub><em>T</em></sub> (2<em>t</em>+<em>s</em>)(2&minus;2<em>t</em>&minus;<em>s</em>) <em>g</em><sub>4</sub>(2<em>k</em>+2<em>t</em>+<em>s</em>; <em>s</em>, &mu;) <em>ds dt</em>, and for every <em>C</em> &ge; 1, <em>s</em> &isin; [&minus;1, 1] (regular at the sole corner <em>k</em>=1, (<em>t, s</em>)=(1, &minus;1) where <em>C</em>=1 and <em>g</em><sub>4</sub>(1; &minus;1, &mu;) = 3 + 6&mu;<sup>2</sup> + &mu;<sup>4</sup>):
   <div class="eq">
     <div class="eq-body"><em>g</em><sub>4</sub>(<em>C</em>; <em>s</em>, &mu;) := <em>C</em><sup>&minus;5</sup> exp(&mu;<sup>2</sup>(<em>s</em><sup>2</sup>/<em>C</em><sup>2</sup> &minus; 1)/2) (3 + 6&mu;<sup>2</sup><em>s</em><sup>2</sup>/<em>C</em><sup>2</sup> + &mu;<sup>4</sup><em>s</em><sup>4</sup>/<em>C</em><sup>4</sup>).</div>
     <div class="eq-num">(2.3)</div>
   </div>
 </div>
-<p><strong>Proof Sketch.</strong> Conditional on <em>W</em><sub>1</sub> = <em>x</em>, reflection gives <em>E</em><sub>&plusmn;</sub> | <em>W</em><sub>1</sub>=<em>x</em> ~ Exp(1) identically, so Girsanov tilting preserves E<sub>&mu;</sub>[<em>E</em><sub>&plusmn;</sub><sup>2</sup>] = 2 and Var(<em>RS</em><sub>1</sub>(&mu;)) = (1/2) E<sub>&mu;</sub>[<em>E</em><sub>+</sub><em>E</em><sub>&minus;</sub>]. Applying 2D IBP to the two-barrier Brownian bridge reflection series (Feller, 1951; Rogers &amp; Satchell, 1991), substituting <em>r</em> = <em>a</em>+<em>b</em>, <em>t</em> = <em>a</em>/<em>r</em>, <em>s</em> = &minus;<em>x</em>/<em>r</em>, symmetrizing under (<em>t,s</em>) &#8614; (1&minus;<em>t</em>,&minus;<em>s</em>), and integrating in <em>r</em> &isin; (0, &infin;) (justified by <em>O</em>(<em>k</em><sup>&minus;5</sup>) Fubini dominance since <em>C</em> &ge; 2<em>k</em>&minus;1 &ge; 1 and |<em>s</em>|/<em>C</em> &le; 1) gives (2.1)&ndash;(2.3). <span class="proof-end">&#9632;</span></p>
+<p><strong>Proof Sketch.</strong> Conditioning on <em>W</em><sub>1</sub> = <em>x</em> gives <em>E</em><sub>&plusmn;</sub> ~ Exp(1), so Var(<em>RS</em><sub>1</sub>(&mu;)) = (1/2)E<sub>&mu;</sub>[<em>E</em><sub>+</sub><em>E</em><sub>&minus;</sub>]. Applying 2D IBP to the two-barrier Brownian bridge reflection image series (Doob, 1949, Appendix; Feller, 1951, &sect;3, eq. 3.5, p. 430; Rogers &amp; Satchell, 1991; Borodin &amp; Salminen, 2002, Part II, &sect;1.15.8), substituting <em>r</em> = <em>a</em>+<em>b</em>, <em>t</em> = <em>a</em>/<em>r</em>, <em>s</em> = &minus;<em>x</em>/<em>r</em>, symmetrizing under (<em>t,s</em>) &#8614; (1&minus;<em>t</em>,&minus;<em>s</em>), and integrating in <em>r</em> (with <em>O</em>(<em>k</em><sup>&minus;5</sup>) Fubini/Morera regularity) yields (2.1)&ndash;(2.3). <span class="proof-end">&#9632;</span></p>
 
 <h2>3. Theorem 1: Elementary M&ouml;bius&ndash;IBP Proof of the Unified Series</h2>
 <div class="thm">
-  <span class="thm-title">Theorem 1 (Exact All-&mu; Unified Series).</span> For every &mu; &isin; &#8477;\{0} (and extending as <em>F</em>(&mu;) to &#8450;\{0}),
+  <span class="thm-title">Theorem 1 (Elementary M&ouml;bius&ndash;IBP Proof).</span> For every &mu; &isin; &#8450;\{0}, the entire function <em>F</em>(&mu;) (equal to Var(<em>RS</em><sub>1</sub>(&mu;)) on &#8477;\{0}) satisfies
   <div class="eq">
     <div class="eq-body">
-      <span class="nowrap">Var(RS<sub>1</sub>(&mu;)) = <span class="frac"><span>1</span><span>2</span></span>(1 &minus; &mu;<sup>&minus;2</sup> + &mu;<sup>&minus;4</sup>) +</span>
+      <span class="nowrap"><em>F</em>(&mu;) = <span class="frac"><span>1</span><span>2</span></span>(1 &minus; &mu;<sup>&minus;2</sup> + &mu;<sup>&minus;4</sup>) +</span>
       <span class="nowrap">
         <span class="sumwrap"><span class="sum-lim">&infin;</span><span class="sum-sym">&Sigma;</span><span class="sum-lim"><em>n</em>=3 odd</span></span>
         [ <span class="frac"><span>8</span><span><em>n</em><sup>3</sup>(<em>n</em><sup>2</sup>&minus;1)<sup>2</sup></span></span>
@@ -126,16 +125,13 @@
     </div>
     <div class="eq-num">(3.1)</div>
   </div>
-  <em>(Algebraically equivalent to the exponential-series recombination of Fiszeder &amp; Perczak, 2013, eqs. D5, B2, B4&ndash;B10.)</em>
+  <em>(Algebraically equivalent to Perczak &amp; Fiszeder, Mar 2013, eqs. 15&ndash;22, 54, and Fiszeder &amp; Perczak, Nov 2013, eqs. D5, B2, B4&ndash;B10.)</em>
 </div>
+<p><strong>Proof Outline.</strong> With <em>f</em>(<em>u</em>) := exp(&mu;<sup>2</sup>(<em>u</em><sup>2</sup>&minus;1)/2), inner integration yields four 1D integrals <em>I</em><sub>1</sub><sup>&plusmn;</sup> and <em>I</em><sub>2</sub><sup><em>a,b</em></sup>. M&ouml;bius substitution (<em>u</em> = arg of <em>f</em><sup>(4)</sup>, <em>f</em>''') clears (1 &mp; <em>u</em>) into degree &le; 3 polynomials <em>Q</em><sub>1</sub><sup>&plusmn;</sup> and degree 2 polynomials <em>Q</em><sub>2</sub><sup><em>a,b</em></sup>. Zero-remainder IBP yields algebraic operators <em>A</em><sub>4</sub>, <em>A</em><sub>3</sub> where (<em>Q</em><sub>1</sub><sup>&plusmn;</sup>)''' and (<em>Q</em><sub>2</sub><sup><em>a,b</em></sup>)'' are constant: <em>u</em>=0 telescopes to 0; <em>u</em>=1 contributes (1&minus;&mu;<sup>&minus;2</sup>+&mu;<sup>&minus;4</sup>)/2; pairing at <em>u</em>=1/<em>n</em> (<em>n</em>=2<em>k</em>+1) gives (3.1); subtracting the artificial <em>k</em>=<em>K</em>+1 endpoint drops <em>O</em>(<em>K</em><sup>&minus;5</sup>, <em>K</em><sup>&minus;3</sup>, <em>K</em><sup>&minus;1</sup>) &rarr; 0. <span class="proof-end">&#9632;</span></p>
 
-<p><strong>Proof Structure (4 Steps).</strong> Defining <em>f</em>(<em>u</em>) := exp(&mu;<sup>2</sup>(<em>u</em><sup>2</sup>&minus;1)/2), we have <em>g</em><sub>4</sub>(<em>C</em>;<em>s</em>,&mu;) = &mu;<sup>&minus;4</sup><em>C</em><sup>&minus;5</sup><em>f</em><sup>(4)</sup>(<em>s</em>/<em>C</em>). Integrating out the inner variable yields four 1D integrals (<em>I</em><sub>1</sub><sup>&plusmn;</sup> with weight (2&minus;3<em>s</em><sup>2</sup>+<em>s</em><sup>3</sup>)/3 against <em>f</em><sup>(4)</sup>, and <em>I</em><sub>2</sub><sup><em>a,b</em></sup> with weight <em>v</em>(2&minus;<em>v</em>) against <em>f</em>''' via oddness). Substituting the M&ouml;bius variable <em>u</em> = <em>s</em>/(2<em>k</em>+<em>s</em>), <em>w</em>/(2<em>k</em>&minus;<em>w</em>), <em>v</em>/(2<em>k</em>+<em>v</em>), <em>w</em>/(2<em>k</em>+2&minus;<em>w</em>) clears (1 &mp; <em>u</em>) identically into polynomials <em>Q</em><sub>1</sub><sup>&plusmn;</sup> of degree &le; 3 and <em>Q</em><sub>2</sub><sup><em>a,b</em></sup> of degree 2. Integrating by parts four (resp. three) times leaves <strong>zero integral remainder</strong> via exact algebraic differential operators <em>A</em><sub>4</sub>(<em>Q</em><sub>1</sub>,<em>u</em>) and <em>A</em><sub>3</sub>(<em>Q</em><sub>2</sub>,<em>u</em>). Summing <em>k</em> = 1..<em>K</em>: (i) lower endpoints <em>u</em>=0 telescope identically to 0; (ii) the isolated <em>n</em>=1 node at <em>u</em>=1 contributes (1 &minus; &mu;<sup>&minus;2</sup> + &mu;<sup>&minus;4</sup>)/2; (iii) pairing <em>I</em><sub>1</sub><sup>+</sup>(<em>k</em>), <em>I</em><sub>1</sub><sup>&minus;</sup>(<em>k</em>+1), <em>I</em><sub>2</sub><sup><em>a</em></sup>(<em>k</em>), <em>I</em><sub>2</sub><sup><em>b</em></sup>(<em>k</em>) at <em>u</em> = 1/<em>n</em> (<em>n</em> = 2<em>k</em>+1, <em>a</em> = <em>n</em>&minus;1, <em>b</em> = <em>n</em>+1, <em>d</em> = <em>n</em><sup>2</sup>&minus;1) annihilates &mu;<sup>+2</sup> and reduces orders &mu;<sup>0</sup>, &mu;<sup>&minus;2</sup>, &mu;<sup>&minus;4</sup> to (3.1); (iv) removing the artificial <em>k</em>=<em>K</em>+1 endpoint drops terms of orders <em>O</em>(<em>K</em><sup>&minus;5</sup>), <em>O</em>(<em>K</em><sup>&minus;3</sup>), <em>O</em>(<em>K</em><sup>&minus;1</sup>), completing the limit <em>K</em> &rarr; &infin;. <span class="proof-end">&#9632;</span></p>
-
-<h2>4. Theorem 2: All-Orders Odd-Zeta Cancellation &amp; 3-Binomial Formula</h2>
+<h2>4. Theorem 2: Closed-Form Three-Binomial Odd-Zeta Resummation</h2>
 <div class="thm">
-  <span class="thm-title">Theorem 2 (All-Orders Odd-Zeta Purity &amp; Exact 3-Binomial Formula).</span> Let &lambda;(<em>s</em>) := (1 &minus; 2<sup>&minus;<em>s</em></sup>)&zeta;(<em>s</em>). Var(<em>RS</em><sub>1</sub>(&mu;)) extends to an entire even function <em>F</em>(&mu;) = &Sigma;<sub><em>m</em>=0..&infin;</sub> <em>c</em><sub>2<em>m</em></sub> &mu;<sup>2<em>m</em></sup> on &#8450; with:
-  <br>1. <em>c</em><sub>0</sub> = 1 &minus; 4 ln 2 + (7/4)&zeta;(3) and <em>c</em><sub>2</sub> = &minus;(4/3) ln 2 &minus; (7/8)&zeta;(3) + (31/16)&zeta;(5) (recovering Fiszeder &amp; Perczak, 2013, eq. 25).
-  <br>2. For <strong>every</strong> integer <em>m</em> &ge; 2, every rational constant, ln 2, and even zeta value &zeta;(2<em>j</em>) cancels identically:
+  <span class="thm-title">Theorem 2 (Closed-Form Three-Binomial Taylor Formula).</span> Let &lambda;(<em>s</em>) := (1 &minus; 2<sup>&minus;<em>s</em></sup>)&zeta;(<em>s</em>). Then <em>F</em>(&mu;) = &Sigma;<sub><em>m</em>=0..&infin;</sub> <em>c</em><sub>2<em>m</em></sub> &mu;<sup>2<em>m</em></sup> on &#8450; with <em>c</em><sub>0</sub> = 1 &minus; 4 ln 2 + 2&lambda;(3), <em>c</em><sub>2</sub> = &minus;(4/3) ln 2 &minus; &lambda;(3) + 2&lambda;(5), and for every <em>m</em> &ge; 2,
   <div class="eq">
     <div class="eq-body">
       <span class="nowrap"><em>c</em><sub>2<em>m</em></sub> = <span class="sumwrap"><span class="sum-lim"><em>m</em>+1</span><span class="sum-sym">&Sigma;</span><span class="sum-lim"><em>j</em>=1</span></span> &gamma;<sub><em>m,j</em></sub> &lambda;(2<em>j</em>+1),</span><br>
@@ -143,13 +139,12 @@
     </div>
     <div class="eq-num">(4.1)</div>
   </div>
-  matching Fiszeder &amp; Perczak (2013, eq. 25) for <em>m</em>=2,3,4 and generalizing to all <em>m</em> &ge; 2, with exact <em>n</em>=1 sum-rule nullification &Sigma;<sub><em>j</em>=1..<em>m</em>+1</sub> &gamma;<sub><em>m,j</em></sub> = 0.
+  so <em>c</em><sub>2<em>m</em></sub> &isin; span<sub>&#8474;</sub>{&lambda;(2<em>j</em>+1)} and &Sigma;<sub><em>j</em></sub> &gamma;<sub><em>m,j</em></sub> = 0 (making Fiszeder &amp; Perczak's eq. 25 and Appendix B explicit; saying nothing about linear independence or irrationality of odd zeta values).
 </div>
-
-<p><strong>Proof Sketch.</strong> Setting <em>x</em> = &mu;<sup>2</sup>/2 and <em>z</em> = 1/<em>n</em><sup>2</sup>, the negative powers <em>x</em><sup>&minus;2</sup> and <em>x</em><sup>&minus;1</sup> telescope to cancel (1/2)(1 &minus; &mu;<sup>&minus;2</sup> + &mu;<sup>&minus;4</sup>) identically; partial fractions at <em>x</em><sup>0</sup>, <em>x</em><sup>1</sup> yield <em>c</em><sub>0</sub>, <em>c</em><sub>2</sub>. For <em>m</em> &ge; 2, combining the three Taylor expansions gives [<em>x<sup>m</sup></em>]<em>S<sub>n</sub></em> = 4(&minus;1)<sup><em>m</em></sup>[(<em>m</em>+2)!]<sup>&minus;1</sup> <em>n</em><sup>&minus;3</sup>(1&minus;<em>z</em>)<sup><em>m</em>&minus;2</sup>[&minus;1 &minus; (5<em>m</em>+4)<em>z</em> + (<em>m</em>+1)(2<em>m</em>+1)<em>z</em><sup>2</sup>]. Since |[<em>x<sup>m</sup></em>]<em>S<sub>n</sub></em>| &le; 8/(<em>m</em>!<em>n</em><sup>3</sup>), Fubini interchange validates entireness on &#8450;. Summing &Sigma;<sub><em>n</em>&ge;3 odd</sub> <em>n</em><sup>&minus;(2<em>j</em>+1)</sup> = &lambda;(2<em>j</em>+1) &minus; 1 evaluates the &minus;1 subtraction at <em>z</em> = 1, which vanishes for <em>m</em> &ge; 3 via (1&minus;1)<sup><em>m</em>&minus;2</sup> = 0 and for <em>m</em> = 2 via &minus;1 &minus; 14 + 15 = 0, eliminating all rationals. <span class="proof-end">&#9632;</span></p>
+<p><strong>Proof Sketch.</strong> Setting <em>x</em> = &mu;<sup>2</sup>/2 and <em>z</em> = 1/<em>n</em><sup>2</sup>, negative powers telescope to cancel the algebraic prefix; partial fractions at <em>x</em><sup>0</sup> (plus prefix 1/2) give <em>c</em><sub>0</sub>, and scaling by 2<sup>&minus;1</sup> gives <em>c</em><sub>2</sub>. For <em>m</em> &ge; 2, <em>d</em><sup><em>m</em>&minus;2</sup>/<em>n</em><sup>2<em>m</em>+3</sup> = <em>n</em><sup>&minus;3</sup>(1&minus;<em>z</em>)<sup><em>m</em>&minus;2</sup><em>z</em><sup>2</sup> cancels <em>n</em><sup>4</sup> to give [<em>x<sup>m</sup></em>]<em>S<sub>n</sub></em> = 4(&minus;1)<sup><em>m</em></sup>[(<em>m</em>+2)!]<sup>&minus;1</sup><em>n</em><sup>&minus;3</sup>(1&minus;<em>z</em>)<sup><em>m</em>&minus;2</sup><em>p<sub>m</sub></em>(<em>z</em>) with |[<em>x<sup>m</sup></em>]<em>S<sub>n</sub></em>| &le; 8/(<em>m</em>!<em>n</em><sup>3</sup>) (plus convergent <em>m</em> &le; 1 sums). Summing &lambda;&minus;1 annihilates rationals because [(1&minus;<em>z</em>)<sup><em>m</em>&minus;2</sup><em>p<sub>m</sub></em>(<em>z</em>)]<sub><em>z</em>=1</sub> = 0. <span class="proof-end">&#9632;</span></p>
 
 <table>
-  <thead><tr><th class="num"><em>m</em></th><th>Order</th><th>Exact &lambda;(2<em>j</em>+1) Basis (Proven in <code>Fraction</code>)</th><th>Exact &zeta;(2<em>j</em>+1) Basis</th><th class="num">16-Digit Float (110-Digit Reference)</th></tr></thead>
+  <thead><tr><th class="num"><em>m</em></th><th>Order</th><th>Exact &lambda;(2<em>j</em>+1) Basis (Proven in <code>Fraction</code>)</th><th>Exact &zeta;(2<em>j</em>+1) Basis</th><th class="num">16-Digit Value</th></tr></thead>
   <tbody>
     <tr><td class="num">0</td><td><em>c</em><sub>0</sub></td><td>1 &minus; 4 ln 2 + 2&lambda;(3)</td><td>1 &minus; 4 ln 2 + (7/4)&zeta;(3)</td><td class="num">+3.310108582895088e-01</td></tr>
     <tr><td class="num">1</td><td><em>c</em><sub>2</sub></td><td>&minus;(4/3) ln 2 &minus; &lambda;(3) + 2&lambda;(5)</td><td>&minus;(4/3) ln 2 &minus; (7/8)&zeta;(3) + (31/16)&zeta;(5)</td><td class="num">+3.305149457904049e-02</td></tr>
@@ -161,31 +156,37 @@
   </tbody>
 </table>
 
-<h2>5. Theorem 3: Real-Drift <span class="nom">&mu;</span><sup>&minus;4</sup> Asymptotic Termination &amp; Hybrid Algorithm</h2>
+<h2>5. Asymptotics, Imaginary-Axis Growth, &amp; Exact Finite-Tail Bounds</h2>
 <div class="thm">
-  <span class="thm-title">Theorem 3 (Exact Real-Drift Asymptotic Termination).</span> For <strong>real</strong> drift &mu; &isin; &#8477; with |&mu;| &ge; 2, every O(&mu;<sup>&minus;2<em>r</em></sup>) Poincar&eacute; term for <em>r</em> &ge; 3 vanishes identically:
+  <span class="thm-title">Theorem 3, Corollary 3.1 &amp; Proposition 3.1 (Complex Bounds &amp; Imaginary-Axis Asymptotics).</span>
+  For every &mu; &isin; &#8450;\{0}, <em>F</em>(&mu;) = (1/2)(1 &minus; &mu;<sup>&minus;2</sup> + &mu;<sup>&minus;4</sup>) + <em>R</em><sub>3</sub>(&mu;) + <em>E</em><sub>5</sub>(&mu;) with |<em>E</em><sub>5</sub>(&mu;)| &le; 0.04 exp(&minus;12 Re(&mu;<sup>2</sup>)/25) whenever |&mu;| &ge; 2 and Re(&mu;<sup>2</sup>) &ge; 0 (Theorem 3). Consequently (Corollary 3.1), on &#8477; and fixed rays Re(&mu;<sup>2</sup>) &gt; 0 every <em>O</em>(&mu;<sup>&minus;2<em>r</em></sup>) Poincar&eacute; term for <em>r</em> &ge; 3 vanishes identically. Along &mu; = <em>iy</em> (<em>y</em> &rarr; +&infin;, Proposition 3.1),
   <div class="eq">
-    <div class="eq-body">
-      <span class="nowrap">Var(RS<sub>1</sub>(&mu;)) = <span class="frac"><span>1</span><span>2</span></span> &minus; <span class="frac"><span>1</span><span>2&mu;<sup>2</sup></span></span> + <span class="frac"><span>1</span><span>2&mu;<sup>4</sup></span></span> + <em>R</em>(&mu;),</span>
-      <span class="nowrap"><em>R</em>(&mu;) = (<span class="frac"><span>1</span><span>216</span></span> + <span class="frac"><span>1</span><span>4&mu;<sup>2</sup></span></span> &minus; <span class="frac"><span>9</span><span>32&mu;<sup>4</sup></span></span>)<em>e</em><sup>&minus;4&mu;<sup>2</sup>/9</sup> + <em>E</em><sub>5</sub>(&mu;),</span>
-      <span class="nowrap">|<em>E</em><sub>5</sub>(&mu;)| &le; 0.04 <em>e</em><sup>&minus;12&mu;<sup>2</sup>/25</sup>.</span>
-    </div>
-    <div class="eq-num">(5.1)</div>
+    <div class="eq-body"><em>y</em><sup>6</sup><em>e</em><sup>&minus;<em>y</em><sup>2</sup>/2</sup><em>F</em>(<em>iy</em>) = &minus;16 &minus; 160<em>y</em><sup>&minus;2</sup> + <em>O</em>(<em>y</em><sup>&minus;4</sup>),</div>
+    <div class="eq-num">(5.3)</div>
   </div>
+  proven via midpoint mesh <em>u<sub>k</sub></em> = (2<em>k</em>+1)/<em>y</em> against <em>G</em>, <em>G</em><sub>1</sub> &isin; <em>C</em><sup>&infin;</sup>[0,&infin;) (<strong>W</strong><sup>1,1</sup> remainder &Sigma;|&Delta;<sub><em>k</em></sub>| = <em>O</em>(<em>y</em><sup>&minus;4</sup>), <em>O</em>(<em>h</em><sup>4</sup>) quadrature on &int;<em>G</em>, exact left tail (<em>y</em><sup>4</sup>/4 &minus; <em>y</em><sup>2</sup> &minus; 16)<em>e</em><sup>&minus;<em>y</em><sup>2</sup>/8</sup> = <em>o</em>(<em>y</em><sup>&minus;4</sup>), &int;<em>G</em> = &minus;16, &int;<em>G</em><sub>1</sub> = &minus;160).
 </div>
 
-<p><strong>Remark 5.1 (Imaginary-Axis Growth Limit).</strong> Along &mu; = <em>iy</em> (<em>y</em> &rarr; &infin;), substituting <em>u</em> = <em>n</em>/<em>y</em> converts (3.1) into a Riemann sum yielding lim<sub><em>y</em>&rarr;&infin;</sub> <em>y</em><sup>6</sup><em>e</em><sup>&minus;<em>y</em><sup>2</sup>/2</sup><em>F</em>(<em>iy</em>) = (1/2)&int;<sub>0</sub><sup>&infin;</sup>(8<em>u</em><sup>&minus;7</sup>&minus;40<em>u</em><sup>&minus;5</sup>&minus;16<em>u</em><sup>&minus;3</sup>)<em>e</em><sup>&minus;1/(2<em>u</em><sup>2</sup>)</sup><em>du</em> = &minus;16. As a check, 141 Taylor terms give <em>F</em>(8<em>i</em>) &approx; &minus;5.3334864769&times;10<sup>9</sup> vs. the real-axis prefix 0.5079345703125.</p>
+<div class="thm">
+  <span class="thm-title">Theorem 4 (Exact Finite-Tail Telescoping &amp; Strict Two-Sided Bound).</span>
+  For every nonzero real &mu; &isin; &#8477;\{0} and odd cutoff <em>N</em><sub>max</sub> &ge; 3 (<em>L</em> := <em>N</em><sub>max</sub> + 1 &ge; 4), defining <em>T<sub>N</sub></em><sup>(2)</sup>(&mu;) := <em>e</em><sup>&minus;&mu;<sup>2</sup>/2</sup>[&minus;4/(&mu;<sup>4</sup><em>L</em><sup>2</sup>) + (4/&mu;<sup>2</sup> + 8/&mu;<sup>4</sup>)/<em>L</em><sup>4</sup>]:
+  <div class="eq">
+    <div class="eq-body">0 &lt; <span class="sumwrap"><span class="sum-lim">&nbsp;</span><span class="sum-sym">&Sigma;</span><span class="sum-lim">odd <em>n</em>&gt;<em>N</em><sub>max</sub></span></span> <em>S<sub>n</sub></em>(&mu;) &minus; <em>T<sub>N</sub></em><sup>(2)</sup>(&mu;) &lt; <span class="frac"><span>13</span><span>6</span></span> <span class="frac"><span>exp(&minus;&frac12;&mu;<sup>2</sup>(1 &minus; <em>L</em><sup>&minus;2</sup>))</span><span>(1 &minus; <em>L</em><sup>&minus;2</sup>)<sup>4</sup> <em>L</em><sup>6</sup></span></span>,</div>
+    <div class="eq-num">(5.5)</div>
+  </div>
+  with asymptotic expansion <em>T<sub>N</sub></em><sup>(2)</sup>(&mu;) + <em>e</em><sup>&minus;&mu;<sup>2</sup>/2</sup>(13/(6<em>L</em><sup>6</sup>) + <em>O</em><sub>&mu;</sub>(<em>L</em><sup>&minus;8</sup>)).
+</div>
 
-<p><strong>Corollary 5.1 (Yang&ndash;Zhang &alpha;(&mu;) &amp; Uniformly Bounded Hybrid Evaluator).</strong> Under the Yang&ndash;Zhang (2000, eq. 10 &amp; Appendix B) hypotheses (independent periods, independence of <em>V<sub>O</sub></em> from (<em>V<sub>C</sub></em>, <em>V</em><sub>RS</sub>), and Cov(<em>V<sub>C</sub></em>, <em>V</em><sub>RS</sub>) = 0 via E[<em>RS<sub>i</sub></em>|<em>W</em><sub>1</sub>] = &sigma;<sup>2</sup>), Theorem 1 yields &alpha;(&mu;) = 3/2 &minus; 1/(2&mu;<sup>2</sup>) + 1/(2&mu;<sup>4</sup>) + O(<em>e</em><sup>&minus;4&mu;<sup>2</sup>/9</sup>) for <em>k</em><sub>opt</sub>(<em>q</em>,&mu;) = (&alpha;(&mu;)&minus;1)/(&alpha;(&mu;)+(<em>q</em>+1)/(<em>q</em>&minus;1)). Adding the two-term Euler&ndash;Maclaurin tail <em>T<sub>N</sub></em><sup>(2)</sup>(&mu;) = <em>e</em><sup>&minus;&mu;<sup>2</sup>/2</sup>[&minus;4/(&mu;<sup>4</sup><em>L</em><sup>2</sup>) + (4/&mu;<sup>2</sup> + 8/&mu;<sup>4</sup>)/<em>L</em><sup>4</sup>] (<em>L</em> = <em>N</em><sub>max</sub>+1; leading omitted term (13/6)<em>e</em><sup>&minus;&mu;<sup>2</sup>/2</sup><em>L</em><sup>&minus;6</sup>) across (<em>N</em><sub>max</sub>=3001, 1201, 201) yields a uniform full truncation bound &lt; 8.63&times;10<sup>&minus;21</sup> (worst case 8.6102&times;10<sup>&minus;21</sup> at &mu;=5.5) and <code>7.50e-17</code> max binary64 error on the tested 1,601-point grid on [0, 8].</p>
+<p><strong>Proof &amp; Yang&ndash;Zhang Corollary 5.1.</strong> Summing the exact telescoping differences &Delta;<sub><em>n</em></sub>(&minus;4/(<em>n</em>&minus;1)<sup>2</sup>+8/(<em>n</em>&minus;1)<sup>4</sup>) and &Delta;<sub><em>n</em></sub>(4/(<em>n</em>&minus;1)<sup>4</sup>) leaves positive polynomials <em>Q<sub>m</sub></em>(<em>n</em>) = (2<em>m</em><sup>2</sup>+11<em>m</em>+13)<em>n</em><sup>4</sup> &minus; (4<em>m</em><sup>2</sup>+14<em>m</em>+6)<em>n</em><sup>2</sup> + (<em>m</em>+1)(2<em>m</em>+1) &gt; 0 and (13/2)(<em>m</em>+1)(<em>m</em>+2) &minus; (2<em>m</em><sup>2</sup>+11<em>m</em>+13) = (9/2)<em>m</em><sup>2</sup> + (17/2)<em>m</em> &ge; 0; Jensen's convexity bound &Sigma;<sub>odd <em>n</em>&gt;<em>N</em></sub> <em>n</em><sup>&minus;7</sup> &lt; 1/(12<em>L</em><sup>6</sup>) yields (5.5), while 2<em>Q</em><sub>0</sub>/(<em>n</em><sup>3</sup><em>d</em><sup>4</sup>) = 26<em>n</em><sup>&minus;7</sup> + <em>O</em>(<em>n</em><sup>&minus;9</sup>) and &int;<sub><em>L</em></sub><sup>&infin;</sup>|(<em>t</em><sup>&minus;7</sup>)''|<em>dt</em> = <em>O</em>(<em>L</em><sup>&minus;8</sup>) establish 13/(6<em>L</em><sup>6</sup>) + <em>O</em><sub>&mu;</sub>(<em>L</em><sup>&minus;8</sup>). Under Yang &amp; Zhang (2000), &alpha;(&mu;) = 1 + Var(<em>RS</em><sub>1</sub>(&mu;)) enters <em>k</em><sub>opt</sub>(<em>q</em>,&mu;) = (&alpha;(&mu;)&minus;1)/(&alpha;(&mu;)+(<em>q</em>+1)/(<em>q</em>&minus;1)) (observed in [&alpha;(0), 1.5) with &alpha;(0) &approx; 1.3310108583 on [0, 12]; plug-in &mu;&#770; SE ~ <em>q</em><sup>&minus;1/2</sup> makes empirical gains small near &mu;=0). Across (<em>N</em><sub>max</sub>=3001, 1201, 201), Theorem 4 proves strict truncation bounds &lt; 5.86e-22, &lt; 7.99e-21, and &lt; 8.62e-21 (8.6136e-21 at &mu;=5.5), paired with <em>m</em> &le; 25 Taylor (&lt; 6.96e-26) for |&mu;| &lt; 1.8.</p>
 
-<h2>6. Independent Verification, Error Audit, &amp; Benchmark Summary</h2>
+<h2>6. Independent Verification, Error Audit, &amp; Summary</h2>
 <figure>
-  <img src="figures/fig_odd_zeta_master_theorem.png" alt="Figure 1: Drifted Rogers-Satchell Variance, Asymptotic Termination, Integer Kernel, and Hybrid Benchmark">
-  <figcaption><strong>Figure 1.</strong> Drifted Rogers&ndash;Satchell variance curve vs. real-&mu; asymptote (Panel A), exponential Gaussian decay of remainder <em>R</em>(&mu;) (Panel B), exact integer kernel <em>T<sub>m,j</sub></em> of pure odd-zeta coefficients (Panel C), and exponential convergence with measured 573&times; speedup over precomputed 56&times;56 2D Gauss&ndash;Legendre (Panel D).</figcaption>
+  <img src="figures/fig_odd_zeta_master_theorem.png" alt="Figure 1: Drifted Rogers-Satchell Variance, Asymptotics, Integer Kernel, and Convergence">
+  <figcaption><strong>Figure 1.</strong> Drifted Rogers&ndash;Satchell variance vs. real-&mu; asymptote (Panel A), Gaussian decay of remainder <em>R</em>(&mu;) (Panel B), integer kernel <em>T<sub>m,j</sub></em> (Panel C), and exponential convergence of odd-<em>n</em> series (Panel D).</figcaption>
 </figure>
 
 <table>
-  <thead><tr><th class="num">|&mu;|</th><th class="num">Hybrid Master Var(RS<sub>1</sub>)</th><th class="num">2D GL (64&times;64)</th><th class="num">|Hybrid &minus; GL|</th><th class="num">Direct-Series <em>R</em>(&mu;)</th><th class="num"><em>R</em>(&mu;)/<em>R</em><sub>3</sub>(&mu;)</th><th>Direct |<em>E</em><sub>5</sub>(&mu;)| &le; 0.04 <em>e</em><sup>&minus;12&mu;<sup>2</sup>/25</sup></th></tr></thead>
+  <thead><tr><th class="num">|&mu;|</th><th class="num">Hybrid Var(RS<sub>1</sub>)</th><th class="num">2D GL (64&times;64, k=350)</th><th class="num">|Hybrid &minus; GL|</th><th class="num">Direct <em>R</em>(&mu;)</th><th class="num"><em>R</em>(&mu;)/<em>R</em><sub>3</sub>(&mu;)</th><th>Direct |<em>E</em><sub>5</sub>(&mu;)| &le; 0.04 <em>e</em><sup>&minus;12&mu;<sup>2</sup>/25</sup></th></tr></thead>
   <tbody>
     <tr><td class="num">0.00</td><td class="num">0.331010858289509</td><td class="num">0.331010858289494</td><td class="num">1.45e-14</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td>&mdash;</td></tr>
     <tr><td class="num">0.50</td><td class="num">0.338999500715622</td><td class="num">0.338999500715609</td><td class="num">1.32e-14</td><td class="num">&minus;6.161000e+00</td><td class="num">&mdash;</td><td>&mdash;</td></tr>
@@ -200,21 +201,23 @@
   </tbody>
 </table>
 
-<p><strong>Finite-Mesh Sanity Check &amp; Benchmark (<code>macOS-27.0-arm64</code>, Python 3.14.8, NumPy 2.5.3).</strong> Across 50,000 simulated paths (4,096 steps, <code>seed=20261210</code>), discretized sample variances track continuous-time exact values cleanly (&mu;=0: <code>0.32331&plusmn;0.00319</code> vs. <code>0.33101</code>; &mu;=2: <code>0.40657&plusmn;0.00379</code> vs. <code>0.41336</code>; &mu;=4: <code>0.46202&plusmn;0.00443</code> vs. <code>0.47072</code>). Comparing against precomputed 56&times;56 (<em>k</em><sub>max</sub>=120) 2D Gauss&ndash;Legendre at &mu;=3.5 (|diff|=<code>2.31e-14</code>), the hybrid evaluator runs in <code>20.26 &plusmn; 5.04 us/eval</code> vs. <code>11.60 &plusmn; 0.51 ms/eval</code> (<code>573&times;</code> faster).</p>
+<p><strong>Verification Summary.</strong> Every identity in Theorems 1, 2, and 4 passes with 0 rational error in <code>Fraction</code>; 110-digit <code>Decimal</code> confirms strict Theorem 4 inequalities (<code>5.858288e-22 &lt; 5.858294e-22</code> at &mu;=1.8, <code>8.610217e-21 &lt; 8.613574e-21</code> at &mu;=5.5), Theorem 3 complex checks (2+2<em>i</em> ratio <code>0.1073</code>, 2+<em>i</em> ratio <code>0.1790</code>), and Proposition 3.1 (<code>100<sup>6</sup>e<sup>-5000</sup>F(100i) = -16.016018</code>). On the tested 1,601-point grid, observed IEEE-754 float64 errors stay within ~2 ulp (<code>7.50e-17</code> NumPy/bundled <code>math.fsum</code>; <code>1.110e-16</code> independent <code>math.fsum</code>; <code>1.022e-16</code> off-grid). Illustrative timing at &mu;=3.5 (1,000 vs. 20 calls) measures <code>18.49 &plusmn; 4.89 us</code> vs. <code>11.11 &plusmn; 0.40 ms</code> (mean &plusmn; SD; <code>601&times;</code> vs. unoptimized 56&times;56 2D GL).</p>
 
 <div class="ack">
-  <strong>Acknowledgments.</strong> Research conducted at Universal Dojo Mathematical Research Lab by <strong>Steven Sanders</strong> in collaboration with <strong>Antigravity (Google DeepMind)</strong> (Session ID <code>9ae37a1e-0df8-4860-9e42-fdfbb16278b7</code>). We gratefully acknowledge independent automated peer referee feedback from OpenAI Codex CLI (<code>gpt-6.1-sol</code>), which identified the Fiszeder &amp; Perczak (2013) prior-art overlap, imaginary-axis domain restriction on Theorem 3, two-term <em>L</em><sup>&minus;4</sup> tail correction, and binary64 cancellation in naive remainder subtraction.
+  <strong>Acknowledgments.</strong> Planned, authored, and verified by <strong>Steven Sanders</strong> (Universal Dojo Mathematical Research Lab), who takes full responsibility for all proofs and text. Following COPE and Wiley guidelines on AI tools, non-human systems are credited here rather than as co-authors: <strong>Antigravity (Google DeepMind)</strong> assisted with verification scripting, formatting, and drafting; pre-submission automated independent checks were conducted with <strong>OpenAI Codex CLI (<code>gpt-6.2-sol</code>)</strong> and <strong>Anthropic Claude Code CLI (<code>claude-opus-5-5</code>)</strong>.
 </div>
 
 <h2>References</h2>
 <ol class="refs">
-  <li>Feller, W. (1951). The asymptotic distribution of the range of sums of independent random variables. <em>The Annals of Mathematical Statistics</em>, 22(3), 427&ndash;432.</li>
-  <li>Fiszeder, P., &amp; Perczak, G. (2013). A new look at variance estimation based on low, high and closing prices taking into account the drift. <em>Statistica Neerlandica</em>, 67(4), 456&ndash;481. DOI: <code>10.1111/stan.12017</code>.</li>
+  <li>Borodin, A. N., &amp; Salminen, P. (2002). <em>Handbook of Brownian Motion &mdash; Facts and Formulae</em> (2nd ed.), Part II, &sect;1.15.8. Birkh&auml;user.</li>
+  <li>Doob, J. L. (1949). Heuristic approach to the Kolmogorov&ndash;Smirnov theorems. <em>The Annals of Mathematical Statistics</em>, 20(3), 393&ndash;403, Appendix.</li>
+  <li>Feller, W. (1951). The asymptotic distribution of the range of sums of independent random variables. <em>The Annals of Mathematical Statistics</em>, 22(3), 427&ndash;432 (&sect;3, eq. 3.5, p. 430).</li>
+  <li>Fiszeder, P., &amp; Perczak, G. (2013). A new look at variance estimation based on low, high and closing prices taking into account the drift. <em>Statistica Neerlandica</em>, 67(4), 456&ndash;481 (online Aug 2013). DOI: <code>10.1111/stan.12017</code>.</li>
   <li>Girsanov, I. V. (1960). On transforming a certain class of stochastic processes by absolutely continuous substitution of measures. <em>Theory of Probability &amp; Its Applications</em>, 5(3), 285&ndash;301.</li>
-  <li>Perczak, G., &amp; Fiszeder, P. (2013). Accuracy of the Rogers&ndash;Satchell variance estimator for random walk with drift. <em>Statistical Review / Przegl&#261;d Statystyczny</em>, 60(1), 59&ndash;76. DOI: <code>10.59139/ps.2013.01.3</code>.</li>
+  <li>Perczak, G., &amp; Fiszeder, P. (2013). Estimation of arithmetic Brownian motion variance when values of minimum, maximum, finish and drift are known. <em>Statistical Review / Przegl&#261;d Statystyczny</em>, 60(1), 39&ndash;62. DOI: <code>10.59139/ps.2013.01.3</code>.</li>
   <li>Rogers, L. C. G., &amp; Satchell, S. E. (1991). Estimating variance from high, low and closing prices. <em>The Annals of Applied Probability</em>, 1(4), 504&ndash;512.</li>
+  <li>Sanders, S. (2026). <em>Exact Closed-Form Constant of Rogers&ndash;Satchell Variance, Drift Curvature, and the Correlated Yang&ndash;Zhang (CYZ) Theorem</em>. Universal Dojo Mathematical Research Lab, GitHub Preprint <code>v1.0.0</code>.</li>
   <li>Yang, D., &amp; Zhang, Q. (2000). Drift-independent volatility estimation based on high, low, open, and close prices. <em>The Journal of Business</em>, 73(3), 477&ndash;492.</li>
-  <li>Sanders, S., &amp; Antigravity (2026). <em>Exact Closed-Form Constant of Rogers&ndash;Satchell Variance, Drift Curvature, and the Correlated Yang&ndash;Zhang (CYZ) Theorem</em>. Universal Dojo Mathematical Research Lab, GitHub Release <code>v1.0.0</code>.</li>
 </ol>
 </body>
 </html>

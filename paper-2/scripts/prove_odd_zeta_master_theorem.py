@@ -735,10 +735,145 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
             f"  [Thm 3] mu={mu:4.1f}: R={r_direct:.6e} | E5={e5_direct:+.6e} | 0.04*exp={bound_tight:.3e} | R/R3={ratio:.9f}"
         )
 
-    # Complex imaginary axis sanity check: F(8i) vs algebraic prefix
+    # Complex imaginary axis sanity check (Proposition 3.1): y^6 e^{-y^2/2} F(iy) -> -16 + O(y^-2)
     f_8i = eval_taylor_decimal(Decimal(8), c_decs, imag=True)
     prefix_8i = 0.5 * (1.0 + 1.0 / 64.0 + 1.0 / 4096.0)
-    print(f"  [Complex Domain Check] F(8i) = {f_8i:.10e} vs algebraic prefix = {prefix_8i:.12f}")
+    print(f"  [Prop 3.1 Check] F(8i) = {f_8i:.10e} vs algebraic prefix = {prefix_8i:.12f}")
+
+    prop31_checks = []
+    for y_val in (8, 20, 100):
+        # For mu = i y, e^{-y^2/2} * exp(-mu^2/2*(1 - 1/n^2)) = e^{-y^2/2} * exp(+y^2/2*(1 - 1/n^2)) = exp(-y^2 / (2 n^2))!
+        y_d = Decimal(y_val)
+        y2 = y_d * y_d
+        y4 = y2 * y2
+        pref_iy = Decimal("0.5") * (Decimal(1) + Decimal(1) / y2 + Decimal(1) / y4)
+        pref_scaled = pref_iy * (-(y2 / Decimal(2))).exp()
+        sum_iy = Decimal(0)
+        n_lim_iy = 2001 if y_val <= 20 else 8001
+        for n in range(3, n_lim_iy + 1, 2):
+            nd = Decimal(n)
+            n2 = nd * nd
+            dd = n2 - Decimal(1)
+            term = (
+                Decimal(8) / (nd**3 * dd * dd)
+                - Decimal(8) * (Decimal(5) * n2 + Decimal(3)) / (y2 * nd * dd**3)
+                + Decimal(16) * nd * (-n2 * n2 + Decimal(6) * n2 + Decimal(3)) / (y4 * dd**4)
+            ) * (-(y2 / (Decimal(2) * n2))).exp()
+            sum_iy += term
+        L_iy = Decimal(n_lim_iy + 1)
+        tail_iy = -Decimal(4) / (y4 * L_iy**2) + (-Decimal(4) / y2 + Decimal(8) / y4) / (L_iy**4)
+        f_iy_scaled = (y_d**6) * (pref_scaled + sum_iy + tail_iy)
+        err_16 = float(f_iy_scaled + Decimal(16))
+        prop31_checks.append({"y": y_val, "scaled_val": float(f_iy_scaled), "diff_from_minus16": err_16})
+        print(f"  [Prop 3.1] y={y_val:3d}: y^6 e^(-y^2/2) F(iy) = {float(f_iy_scaled):.6f} (diff from -16 = {err_16:+.6f})")
+
+    # Theorem 4 exact Fraction proofs: finite-tail telescoping & strict two-sided bound
+    for k in range(1, 31):
+        n = 2 * k + 1
+        d = n * n - 1
+        c_m4 = Fraction(16 * n * (-n**4 + 6 * n**2 + 3), d**4)
+        tel_m4 = (Fraction(-4, (n - 1)**2) + Fraction(8, (n - 1)**4)) - (Fraction(-4, (n + 1)**2) + Fraction(8, (n + 1)**4))
+        assert c_m4 == tel_m4
+        c_m2 = Fraction(8 * (5 * n**2 + 3), n * d**3) + Fraction(1, 2 * n**2) * c_m4
+        tel_m2 = Fraction(4, (n - 1)**4) - Fraction(4, (n + 1)**4)
+        assert c_m2 == tel_m2
+    for m_p in range(0, 11):
+        # Verify (13/2)(m+1)(m+2) - (2m^2 + 11m + 13) == (9/2)m^2 + (17/2)m
+        lhs = Fraction(13, 2) * (m_p + 1) * (m_p + 2) - (2 * m_p * m_p + 11 * m_p + 13)
+        rhs = Fraction(9 * m_p * m_p + 17 * m_p, 2)
+        assert lhs == rhs and lhs >= 0
+        for n in (3, 5, 7, 11):
+            d = n * n - 1
+            exact_p = (
+                Fraction(8, n**3 * d**2) / (math.factorial(m_p) * n**(2 * m_p))
+                + Fraction(4 * (5 * n**2 + 3), n * d**3) / (math.factorial(m_p + 1) * n**(2 * m_p + 2))
+                + Fraction(4 * n * (-n**4 + 6 * n**2 + 3), d**4) / (math.factorial(m_p + 2) * n**(2 * m_p + 4))
+            )
+            Q_mn = (2 * m_p * m_p + 11 * m_p + 13) * n**4 - (4 * m_p * m_p + 14 * m_p + 6) * n**2 + (m_p + 1) * (2 * m_p + 1)
+            assert 0 < Q_mn < (2 * m_p * m_p + 11 * m_p + 13) * n**4
+            assert exact_p == Fraction(4 * Q_mn, math.factorial(m_p + 2) * n**(2 * m_p + 3) * d**4)
+
+    # Verify strict two-sided Theorem 4 bound at the three branch boundaries against 141-term 110-digit Decimal exact F(mu)
+    thm4_bounds = []
+    for mu_b, nmax_b in ((1.8, 3001), (3.0, 1201), (5.5, 201)):
+        mu_d = Decimal(str(mu_b))
+        mu2_d = mu_d * mu_d
+        mu4_d = mu2_d * mu2_d
+        f_exact_d = eval_taylor_decimal(mu_d, c_decs, imag=False)
+        pref_d = Decimal("0.5") * (Decimal(1) - Decimal(1) / mu2_d + Decimal(1) / mu4_d)
+        part_sum_d = Decimal(0)
+        for n in range(3, nmax_b + 1, 2):
+            nd = Decimal(n)
+            n2 = nd * nd
+            dd = n2 - Decimal(1)
+            part_sum_d += (
+                Decimal(8) / (nd**3 * dd**2)
+                + Decimal(8) * (Decimal(5) * n2 + Decimal(3)) / (mu2_d * nd * dd**3)
+                + Decimal(16) * nd * (-n2 * n2 + Decimal(6) * n2 + Decimal(3)) / (mu4_d * dd**4)
+            ) * (-Decimal("0.5") * mu2_d * (Decimal(1) - Decimal(1) / n2)).exp()
+        tail_sum_d = f_exact_d - pref_d - part_sum_d
+        L_d = Decimal(nmax_b + 1)
+        L2_d = L_d * L_d
+        tn2_d = (-Decimal("0.5") * mu2_d).exp() * (-Decimal(4) / (mu4_d * L2_d) + (Decimal(4) / mu2_d + Decimal(8) / mu4_d) / (L2_d * L2_d))
+        res_dec = tail_sum_d - tn2_d
+        strict_upper_dec = (
+            (Decimal(13) / Decimal(6))
+            * (-Decimal("0.5") * mu2_d * (Decimal(1) - Decimal(1) / L2_d)).exp()
+            / (((Decimal(1) - Decimal(1) / L2_d) ** 4) * (L2_d ** 3))
+        )
+        assert Decimal(0) < res_dec < strict_upper_dec, (mu_b, nmax_b, res_dec, strict_upper_dec)
+        thm4_bounds.append({"mu": mu_b, "n_max": nmax_b, "residual": float(res_dec), "strict_upper_bound": float(strict_upper_dec), "ratio": float(res_dec / strict_upper_dec)})
+        print(f"  [Thm 4 Strict Bound (110d Decimal)] mu={mu_b}, N_max={nmax_b}: 0 < {res_dec:.6e} < {strict_upper_dec:.6e} (ratio={float(res_dec/strict_upper_dec):.6f})")
+
+    # Verify Theorem 3 complex half-plane bound (5.2) on interior (2+1j) & boundary Re(mu^2)=0 (2+2j) points via complex math
+    import cmath
+    complex_thm3 = []
+    for mu_c in (2.0 + 0.0j, 2.0 + 2.0j, 2.0 + 1.0j):
+        mu2_c = mu_c * mu_c
+        mu4_c = mu2_c * mu2_c
+        e5_c = 0j
+        for n in range(5, 4002, 2):
+            n2 = float(n * n)
+            d = n2 - 1.0
+            coeff_c = 8.0 / (n**3 * d**2) + 8.0 * (5.0 * n2 + 3.0) / (mu2_c * n * d**3) + 16.0 * n * (-n2 * n2 + 6.0 * n2 + 3.0) / (mu4_c * d**4)
+            e5_c += coeff_c * cmath.exp(-0.5 * mu2_c * (1.0 - 1.0 / n2))
+        bound_c = 0.04 * math.exp(-12.0 / 25.0 * mu2_c.real)
+        assert abs(e5_c) <= bound_c
+        complex_thm3.append({"mu": str(mu_c), "re_mu2": mu2_c.real, "abs_e5": abs(e5_c), "bound": bound_c, "ratio": abs(e5_c) / bound_c})
+        print(f"  [Thm 3 Complex Check] mu={mu_c}, Re(mu^2)={mu2_c.real:+.1f}: |E5|={abs(e5_c):.4e} <= {bound_c:.4e} (ratio={abs(e5_c)/bound_c:.4f})")
+
+    # Pure-Python math.fsum binary64 max error check on the 1,601-pt grid (checking ~2 ulp sensitivity)
+    fsum_max_err = 0.0
+    fsum_worst_mu = 0.0
+    for i in range(1601):
+        mu_f = i * 0.005
+        if mu_f < 1.8:
+            mu2 = mu_f * mu_f
+            val_fs = 0.0
+            for cm in reversed(c_floats):
+                val_fs = val_fs * mu2 + cm
+        else:
+            n_m = 201 if mu_f >= 5.5 else (1201 if mu_f >= 3.0 else 3001)
+            mu2 = mu_f * mu_f
+            mu4 = mu2 * mu2
+            terms_fs = [0.5 * (1.0 - 1.0 / mu2 + 1.0 / mu4)]
+            for n in range(3, n_m + 1, 2):
+                n2 = float(n * n)
+                d = n2 - 1.0
+                terms_fs.append(
+                    (8.0 / (n**3 * d**2) + 8.0 * (5.0 * n2 + 3.0) / (mu2 * n * d**3) + 16.0 * n * (-n2 * n2 + 6.0 * n2 + 3.0) / (mu4 * d**4))
+                    * math.exp(-0.5 * mu2 * (1.0 - 1.0 / n2))
+                )
+            L_fs = float(n_m + 1)
+            L2_fs = L_fs * L_fs
+            terms_fs.append(math.exp(-0.5 * mu2) * (-4.0 / (mu4 * L2_fs) + (4.0 / mu2 + 8.0 / mu4) / (L2_fs * L2_fs)))
+            val_fs = math.fsum(terms_fs)
+        v_d = eval_taylor_decimal(Decimal.from_float(mu_f), c_decs, imag=False)
+        err_fs = float(abs(Decimal.from_float(val_fs) - v_d))
+        if err_fs > fsum_max_err:
+            fsum_max_err = err_fs
+            fsum_worst_mu = mu_f
+    print(f"  [Float64 math.fsum audit] max |err| on [0,8] = {fsum_max_err:.3e} at mu={fsum_worst_mu:.4f} (~2 ulp)")
 
     # Convergence rate vs odd-term count N_terms = 1,2,3,5,10,25,100
     conv_table = {}
@@ -816,6 +951,11 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
         "max_hybrid_dec_diff_mu_le_8": max_hybrid_dec_diff,
         "dense_grid_1601_max_binary64_err": dense_max_err,
         "dense_grid_1601_worst_mu": dense_worst_mu,
+        "dense_grid_1601_fsum_max_err": fsum_max_err,
+        "dense_grid_1601_fsum_worst_mu": fsum_worst_mu,
+        "prop31_imaginary_axis_checks": prop31_checks,
+        "thm4_strict_tail_bounds": thm4_bounds,
+        "thm3_complex_half_plane_checks": complex_thm3,
         "hybrid_decimal_audit": hybrid_dec_audit,
         "theorem3_asymptotic_remainder": asymp_check,
         "complex_axis_divergence_check": {
@@ -857,7 +997,8 @@ def main() -> None:
 
     out = {
         "metadata": {
-            "authors": "Steven Sanders in collaboration with Antigravity (Google DeepMind)",
+            "author": "Steven Sanders (Universal Dojo Mathematical Research Lab)",
+            "ai_assistance": "Antigravity (Google DeepMind) for verification scripting & drafting; OpenAI Codex CLI (gpt-6.2-sol) & Anthropic Claude Code CLI (claude-opus-5-5) for pre-submission automated checks",
             "session_id": "9ae37a1e-0df8-4860-9e42-fdfbb16278b7",
         },
         "constants_50d": {

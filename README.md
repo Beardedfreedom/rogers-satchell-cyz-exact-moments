@@ -1,23 +1,21 @@
-# Exact Closed-Form Moments of the Rogers–Satchell Estimator, All-Orders Odd-Zeta Laws, & Correlated Yang–Zhang (`CYZ`) Volatility Theorem
+# Exact Closed-Form Moments of the Rogers–Satchell Estimator, Three-Binomial Odd-Zeta Laws, & Correlated Yang–Zhang (`CYZ`) Volatility Theorem
 
 **Repository:** `https://github.com/Beardedfreedom/rogers-satchell-cyz-exact-moments`  
 **Author:** Steven Sanders (Universal Dojo Mathematical Research Lab)  
-**In Collaboration With:** Antigravity (Google DeepMind) · Session ID `9ae37a1e-0df8-4860-9e42-fdfbb16278b7`
+**Pre-Submission Verification & Drafting Aids:** Antigravity (Google DeepMind) · Automated Adversarial Audits: OpenAI Codex CLI (`gpt-6.2-sol`) & Anthropic Claude Code CLI (`claude-opus-5-5`)
 
 ---
 
 ## Releases & Papers
 
-### Paper #2 (`v2.0.0`, December 2026): Odd-Zeta Cancellation, Elementary Möbius–IBP Proof, & Real-Drift $\mu^{-4}$ Asymptotic Termination
+### Paper #2 (`v2.1.0`, December 2026): Elementary Möbius–IBP Proof, Three-Binomial Odd-Zeta Resummation, & Exact Finite-Tail Bounds
 
-> **Scholarly Attribution & Priority Note (`v2.0.0`):** In foundational work overlooked in our `v1.0.0` note, **Perczak & Fiszeder** (*Statistical Review / Przegląd Statystyczny* 60(1), March 2013, DOI `10.59139/ps.2013.01.3`) and **Fiszeder & Perczak** (*Statistica Neerlandica* 67(4), Nov 2013, DOI `10.1111/stan.12017`) computed the exact small-drift variance Taylor coefficients through $c_8$ (eq. 25, including $c_0 = 1 - 4\ln 2 + \frac{7}{4}\zeta(3)$ and $c_2 = -\frac{4}{3}\ln 2 - \frac{7}{8}\zeta(3) + \frac{31}{16}\zeta(5)$) alongside auxiliary exponential-series formulas (eqs. 15–22, 54; D5, B2, B4–B10) whose rational combinations recombine algebraically into the unified odd-integer series. Building directly on Rogers & Satchell (1991), Perczak & Fiszeder (2013), and Fiszeder & Perczak (2013), Paper #2 establishes four new results:
+> **Scholarly Attribution & Priority Note:** In foundational work overlooked in our `v1.0.0` preprint, **Perczak & Fiszeder** (*Statistical Review / Przegląd Statystyczny* 60(1), pp. 39–62, March 2013, DOI `10.59139/ps.2013.01.3`) and **Fiszeder & Perczak** (*Statistica Neerlandica* 67(4), pp. 456–481, Nov 2013 / online Aug 2013, DOI `10.1111/stan.12017`) derived the exact small-drift variance Taylor coefficients through $c_8$ (eq. 25) alongside auxiliary exponential-series formulas (eqs. 15–22, 54; D5, B2, B4–B10) and all-orders Appendix B sums. Building directly on Rogers & Satchell (1991), Perczak & Fiszeder (2013), and Fiszeder & Perczak (2013), Paper #2 (`v2.1.0`) establishes:
 
-1. **Self-Contained Elementary Möbius–IBP Proof (Theorem 1):** Direct three-step Möbius linearization and finite integration by parts with zero integral remainder proves the unified odd-integer variance series directly from the two-barrier Girsanov–reflection integral for every $\mu \in \mathbb{C}\setminus\{0\}$.
-2. **All-Orders Odd-Zeta Purity & Three-Binomial Formula (Theorem 2):** Proves that for **every** integer order $m \ge 2$, every rational constant, $\ln 2$, and even Riemann zeta value $\zeta(2j)$ cancels identically:
-   $$c_{2m} = \sum_{j=1}^{m+1} \gamma_{m,j}\,\lambda(2j+1), \qquad \gamma_{m,j} = \frac{(-1)^{m+j}}{2^{m-2}\,(m+2)!}\left[\binom{m-2}{j-1} - (5m+4)\binom{m-2}{j-2} - (m+1)(2m+1)\binom{m-2}{j-3}\right],$$
-   where $\lambda(s) = (1-2^{-s})\zeta(s)$ and exact $n=1$ sum-rule nullification holds ($\sum_{j=1}^{m+1}\gamma_{m,j} = 0$).
-3. **Exact Real-Drift $\mu^{-4}$ Asymptotic Termination (Theorem 3 & Remark 5.1):** For **real** drift $\mu \in \mathbb{R}$ ($|\mu| \ge 2$), every $O(\mu^{-2r})$ term for $r \ge 3$ vanishes identically, leaving Gaussian decay $R(\mu) = (\frac{1}{216} + \frac{1}{4\mu^2} - \frac{9}{32\mu^4})e^{-\frac{4}{9}\mu^2} + E_5(\mu)$ with $|E_5(\mu)| \le 0.04\,e^{-\frac{12}{25}\mu^2}$ (whereas on the imaginary axis, $\lim_{y\to\infty} y^6 e^{-y^2/2} F(iy) = -16$, $F(8i) \approx -5.3335\times 10^9$).
-4. **Two-Term-Tail Hybrid Evaluator (Corollary 5.1):** Euler–Maclaurin $L^{-2} + L^{-4}$ tail gives a uniform truncation bound $< 8.63\times 10^{-21}$, `7.50e-17` max binary64 error on the tested `1,601`-point grid over $[0, 8]$ against 110-digit `Decimal`, and **`20.26 ± 5.04 us/eval`** vs **`11.60 ± 0.51 ms/eval`** (`573×` faster than a tested precomputed `56×56` 2D Gauss–Legendre baseline).
+1. **Self-Contained Elementary Möbius–IBP Proof (Theorem 1):** Direct three-step Möbius linearization and zero-remainder integration by parts yields the unified odd-integer series representation $F(\mu)$ directly from Lemma 1 ($F$ entire even on $\mathbb{C}$, equal to $\operatorname{Var}(RS_1(\mu))$ for $\mu \in \mathbb{R}$, with removable singularity at $\mu=0$).
+2. **Closed-Form Three-Binomial Odd-Zeta Resummation (Theorem 2):** Proves $c_{2m} = \sum_{j=1}^{m+1}\gamma_{m,j}\lambda(2j+1) \in \operatorname{span}_{\mathbb{Q}}\{\lambda(2j+1)\}$ for every $m \ge 2$ via `[(1-z)^{m-2}p_m(z)]_{z=1} = 0` with explicit 3-binomial weights $\gamma_{m,j}$ and exact $n=1$ sum rule $\sum_{j=1}^{m+1}\gamma_{m,j} = 0$.
+3. **Half-Plane Bounds, Poincaré Termination & Imaginary-Axis Growth (Theorem 3, Corollary 3.1, Proposition 3.1):** Proves $|E_5(\mu)| \le 0.04\,e^{-\frac{12}{25}\operatorname{Re}(\mu^2)}$ for $|\mu|\ge 2, \operatorname{Re}(\mu^2)\ge 0$ (Poincaré termination on rays $\operatorname{Re}(\mu^2) > 0$) and rigorously proves $y^6 e^{-y^2/2} F(iy) = -16 - 160y^{-2} + O(y^{-4})$ as $y\to\infty$.
+4. **Exact Finite-Tail Telescoping & Strict Two-Sided Bound (Theorem 4):** Proves $0 < \sum_{\text{odd }n > N_{\max}} S_n(\mu) - T_N^{(2)}(\mu) < \frac{13}{6}\frac{e^{-\frac{\mu^2}{2}(1-L^{-2})}}{(1-L^{-2})^4 L^6}$ for every real $\mu \neq 0$ and odd $N_{\max} \ge 3$ ($L=N_{\max}+1$), certifying truncation errors `< 8.62e-21` across the three hybrid evaluator branches with observed IEEE-754 float64 accuracy within `~2 ulp` (`<= 1.11e-16` across independent implementations).
 
 - Paper #2 Printable PDF: [`paper-2/Odd_Zeta_Cancellation_and_Exact_RS_Master_Identity_2026.pdf`](paper-2/Odd_Zeta_Cancellation_and_Exact_RS_Master_Identity_2026.pdf)
 - Paper #2 LaTeX Source: [`paper-2/paper2.tex`](paper-2/paper2.tex)
