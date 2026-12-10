@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Closed-Form Three-Binomial Odd-Zeta Laws, Elementary Mobius-IBP Proof, and Real-Drift mu^-4 Asymptotic Termination for Rogers-Satchell Variance},
+  pdfauthor={Steven Sanders}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Closed-Form Three-Binomial Odd-Zeta Laws, Elementary M\"obius--IBP Proof, and Real-Drift $\mu^{-4}$ Asymptotic Termination for Rogers--Satchell Variance}}
+
+\author{
+  \textbf{Steven Sanders}\\
+  Universal Dojo Mathematical Research Lab\\
+  \textit{In collaboration with Antigravity (Google DeepMind), Session ID \texttt{9ae37a1e-0df8-4860-9e42-fdfbb16278b7}}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{MSC 2020:} 60J65, 60G40, 11M06, 62P05, 91G70 \quad
+\textbf{JEL Classification:} C13, C58, G12\\
+\textbf{Keywords:} Rogers--Satchell volatility estimator, Yang--Zhang $\alpha(\mu)$, drifted Brownian motion, Fiszeder--Perczak series, odd zeta values, Dirichlet lambda function, Girsanov theorem, asymptotic termination
+
+\begin{abstract}
+Perczak and Fiszeder (\textit{Statistical Review}, March 2013, eqs.~15--22, 54) and Fiszeder and Perczak (\textit{Statistica Neerlandica} \textbf{67}, Nov 2013, 456--481) derived exact Taylor coefficients $c_0, c_2, c_4, c_6, c_8$ and finite odd-zeta/exponential series representations (eqs.~25, D5, B2, B4--B10) for the variance of the drifted unit-variance Rogers--Satchell estimator $RS_1(\mu)$, which algebraically recombine into an odd-integer series (Theorem~\ref{thm:unified}). Building on Rogers \& Satchell (1991), Perczak \& Fiszeder (2013), Fiszeder \& Perczak (2013), and Sanders \& Antigravity (2026), we establish four structural, asymptotic, and algorithmic results:
+\begin{enumerate}
+  \item \textbf{Self-Contained Elementary M\"obius--IBP Proof of the Unified Series (Theorem~\ref{thm:unified}):} Using a three-step M\"obius linearization and finite integration by parts with zero integral remainder, we prove directly from the two-barrier Girsanov--reflection representation that for every nonzero drift $\mu \in \mathbb{C}\setminus\{0\}$ (taking the entire analytic continuation off $\mathbb{R}$),
+  \[
+    \operatorname{Var}(RS_1(\mu)) = \frac{1}{2}\!\left(1 - \frac{1}{\mu^2} + \frac{1}{\mu^4}\right) + \sum_{\substack{n=3 \\ n \text{ odd}}}^{\infty} \left[\frac{8}{n^3(n^2-1)^2} + \frac{8(5n^2+3)}{\mu^2\, n (n^2-1)^3} + \frac{16n(-n^4+6n^2+3)}{\mu^4 (n^2-1)^4}\right] e^{-\frac{\mu^2}{2}\left(1 - \frac{1}{n^2}\right)}.
+  \]
+  \item \textbf{All-Orders Odd-Zeta Cancellation \& Exact Three-Binomial Formula (Theorem~\ref{thm:oddzeta}):} While $c_0 = 1 - 4\ln 2 + \frac{7}{4}\zeta(3)$ and $c_2 = -\frac{4}{3}\ln 2 - \frac{7}{8}\zeta(3) + \frac{31}{16}\zeta(5)$ retain $\ln 2$ and constants, we prove that for every order $m \ge 2$, every rational constant, $\ln 2$, and even Riemann zeta value $\zeta(2j) \in \mathbb{Q}\pi^{2j}$ vanishes identically, leaving $c_{2m} = \sum_{j=1}^{m+1} \gamma_{m,j}\,\lambda(2j+1)$ purely as an explicit rational linear combination of odd-integer Dirichlet lambda values $\lambda(s) = (1-2^{-s})\zeta(s)$ with three-binomial weights $\gamma_{m,j}$ and exact $n=1$ sum-rule nullification $\sum_{j=1}^{m+1}\gamma_{m,j} = 0$.
+  \item \textbf{Exact Real-Drift $\mu^{-4}$ Asymptotic Termination (Theorem~\ref{thm:asymptotic} \& Remark~\ref{rem:imag}):} For real drift $\mu \in \mathbb{R}$, every $O(\mu^{-2r})$ asymptotic term for $r \ge 3$ vanishes identically, leaving Gaussian decay $R(\mu) = (\frac{1}{216} + \frac{1}{4\mu^2} - \frac{9}{32\mu^4})e^{-\frac{4}{9}\mu^2} + E_5(\mu)$ with $|E_5(\mu)| \le 0.04\,e^{-\frac{12}{25}\mu^2}$ for $|\mu| \ge 2$ (whereas along the imaginary axis, $\lim_{y\to\infty} y^6 e^{-y^2/2} F(iy) = -16$, with $F(8i) \approx -5.3335\times 10^9$ diverging from the real-axis prefix). With physical drift $b$, diffusion $\sigma$, and intraday horizon $t$ ($\mu = b\sqrt{t}/\sigma$), this fixes the normalized second-moment parameter $\alpha(\mu) = 1 + \operatorname{Var}(RS_1(\mu)) = \frac{3}{2} - \frac{1}{2\mu^2} + \frac{1}{2\mu^4} + O(e^{-\frac{4}{9}\mu^2})$ entering the Yang--Zhang (2000) optimal blend weight $k_{\mathrm{opt}}(q, \mu)$.
+  \item \textbf{Two-Term-Tail Hybrid Evaluator \& Direct-Series Remainder (Corollary~\ref{cor:hybrid}):} Augmenting Theorem~\ref{thm:unified} with the two-term Euler--Maclaurin tail $T_N^{(2)} = e^{-\mu^2/2}\bigl[-\frac{4}{\mu^4 L^2} + \frac{4/\mu^2 + 8/\mu^4}{L^4}\bigr]$ ($L = N_{\max}+1$, uniform full truncation bound $< 8.63\times 10^{-21}$) achieves maximum binary64 error $7.50\times 10^{-17}$ ($< 10^{-16}$) across the tested $1{,}601$-point grid on $\mu \in [0, 8]$ against a $141$-term $110$-digit \texttt{Decimal} reference ($\approx 3.61\times 10^{-17}$ on the 12 sampled grid points; off-grid inputs can reach $\sim 1.02\times 10^{-16}$), and runs in $20.26 \pm 5.04\ \mu\mathrm{s/eval}$ vs.\ $11.60 \pm 0.51\ \mathrm{ms/eval}$ for a tested precomputed $56\times 56$ ($k_{\max} = 120$) 2D Gauss--Legendre configuration ($573\times$ faster), with direct-series remainder $R(8) = 3.769263\times 10^{-15}$ ($R(8)/R_3(8) = 1.004110$).
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction \& Relationship to Prior Literature}
+
+Let $W_t^{(\mu)} = W_t + \mu t$ ($0 \le t \le 1$) denote standard Brownian motion with normalized unit-variance drift $\mu \in \mathbb{R}$, running maximum $M_1 = \sup_{0 \le t \le 1} W_t^{(\mu)}$, and running minimum $m_1 = \inf_{0 \le t \le 1} W_t^{(\mu)}$. The normalized single-period Rogers--Satchell range-based variance estimator (Rogers \& Satchell, 1991) is
+\begin{equation}
+  RS_1(\mu) := M_1\bigl(M_1 - W_1^{(\mu)}\bigr) + m_1\bigl(m_1 - W_1^{(\mu)}\bigr) = \frac{E_+ + E_-}{2},
+\end{equation}
+where $E_+ := 2M_1(M_1 - W_1^{(\mu)}) \ge 0$ and $E_- := 2(-m_1)(-m_1 + W_1^{(\mu)}) \ge 0$. By Rogers \& Satchell (1991), $\mathbb{E}[RS_1(\mu)] = 1$ identically for every $\mu \in \mathbb{R}$, so $\operatorname{Var}(RS_1(\mu)) = \mathbb{E}_\mu[RS_1^2] - 1$.
+
+In foundational work overlooked in Sanders \& Antigravity (2026), Perczak \& Fiszeder (\textit{Statistical Review}, March 2013, eqs.~15--22, 54) and Fiszeder \& Perczak (\textit{Statistica Neerlandica} \textbf{67}, Nov 2013, 456--481) computed exact small-drift variance Taylor coefficients through $c_8$ (eq.~25, recovering $c_0 = 1 - 4\ln 2 + \frac{7}{4}\zeta(3)$ and $c_2 = -\frac{4}{3}\ln 2 - \frac{7}{8}\zeta(3) + \frac{31}{16}\zeta(5)$) alongside auxiliary exponential-series variance formulas (eqs.~15--22, 54; D5 paired with B2 and B4--B10) whose rational combinations recombine algebraically into the odd-integer series~\eqref{eq:unified}. Using joint densities and characteristic functions, their Appendix~B (eqs.~B4--B8) already provides all-orders auxiliary Taylor sums containing finite inner odd-zeta sums whose recombination exposes the underlying odd-zeta structure and asymptotic termination. Building on those results, our distinctive contributions are:
+\begin{enumerate}
+  \item A short, self-contained elementary M\"obius--IBP derivation directly yielding the unified odd-integer variance series~\eqref{eq:unified};
+  \item The compact closed-form 3-binomial law $\gamma_{m,j}$ and explicit $n=1$ sum-rule nullification proof establishing directly that every Taylor coefficient $c_{2m}$ for $m \ge 2$ eliminates rationals, $\ln 2$, and even zeta values $\zeta(2j)$;
+  \item The explicit real-drift bound $|E_5(\mu)| \le 0.04\,e^{-\frac{12}{25}\mu^2}$ ($|\mu| \ge 2$) alongside an exact integral-limit proof of imaginary-axis growth ($\lim_{y\to\infty} y^6 e^{-y^2/2} F(iy) = -16$); and
+  \item A two-term-tail hybrid numerical scheme with uniform full truncation bound $< 8.63\times 10^{-21}$, achieving $7.50\times 10^{-17}$ max binary64 error on the tested $1{,}601$-point grid in $[0, 8]$ against a $141$-term $110$-digit \texttt{Decimal} reference.
+\end{enumerate}
+
+\section{Self-Contained Integral Representation (Lemma~\ref{lem:integral})}
+
+\begin{lemma}[Exact Girsanov--Reflection Integral Representation]\label{lem:integral}
+For every real drift $\mu \in \mathbb{R}$ (and extending to an entire even function $F(\mu)$ on $\mathbb{C}$),
+\begin{equation}
+  \operatorname{Var}(RS_1(\mu)) = 2 \sum_{k=1}^{\infty} \bigl[ I_1(k;\mu) - I_2(k;\mu) \bigr],
+\end{equation}
+where $T = \{(t,s) : 0 \le t \le 1,\,-t \le s \le 1-t\}$,
+\begin{equation}
+  I_1(k;\mu) = \iint_T (2t+s)(2-2t-s)\,g_4(2k+s; s,\mu)\,ds\,dt, \qquad
+  I_2(k;\mu) = \iint_T (2t+s)(2-2t-s)\,g_4(2k+2t+s; s,\mu)\,ds\,dt,
+\end{equation}
+and, for $C > 0$ and $C \ge |s|$ (including $s = 0$, where $g_4(C;0,\mu) = 3 e^{-\mu^2/2}/C^5$, and extending by continuity at $C = |s|$, which on $T$ occurs only at $k=1$ on the single corner $(t,s) = (1, -1)$ where $C = 1$, $(2t+s)(2-2t-s) = 1$, and $g_4(1; -1, \mu) = 3 + 6\mu^2 + \mu^4$),
+\begin{equation}
+  g_4(C; s, \mu) := \frac{e^{\frac{\mu^2}{2}\left(\frac{s^2}{C^2} - 1\right)}}{C^5}\!\left(3 + 6\frac{\mu^2 s^2}{C^2} + \frac{\mu^4 s^4}{C^4}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For zero-drift standard Brownian motion $W_t = W_t^{(0)}$ conditioned on $W_1 = x$, $W_t - t x$ is a standard Brownian bridge. Writing $A := \sup_{0\le t\le 1} W_t \ge \max(0,x)$ and $B := -\inf_{0\le t\le 1} W_t \ge \max(0,-x)$, the reflection principle gives $\mathbb{P}(A \ge a \mid W_1 = x) = \exp(-2a(a-x))$ for $a \ge \max(0,x)$. Hence $E_+ = 2A(A - W_1) \mid W_1 = x \sim \operatorname{Exp}(1)$ for every $x \in \mathbb{R}$, and by path negation symmetry $E_- \mid W_1 = x \sim \operatorname{Exp}(1)$ identically. Under Girsanov's measure $\frac{d\mathbb{P}_\mu}{d\mathbb{P}_0}\big|_{\mathcal{F}_1} = e^{\mu W_1 - \mu^2/2}$, $\mathbb{E}_\mu[E_\pm^2] = \mathbb{E}_0[e^{\mu W_1 - \mu^2/2}\mathbb{E}_0[E_\pm^2 \mid W_1]] = 2$ for every $\mu \in \mathbb{R}$. Thus,
+\begin{equation}
+  \operatorname{Var}(RS_1(\mu)) = \frac{1}{4}\bigl(\mathbb{E}_\mu[E_+^2] + 2\mathbb{E}_\mu[E_+ E_-] + \mathbb{E}_\mu[E_-^2]\bigr) - 1 = \frac{1}{2}\mathbb{E}_\mu[E_+ E_-].
+\end{equation}
+Integrating by parts in $a > \max(0,x)$ and $b > \max(0,-x)$ using $\partial_a(2a(a-x)) = 2(2a-x)$ and $\partial_b(2b(b+x)) = 2(2b+x)$ (boundary terms vanish because $2a(a-x)=0$ at $a=\max(0,x)$, $2b(b+x)=0$ at $b=\max(0,-x)$, and the joint tail decays quadratically exponentially at $\infty$) gives
+\[
+  \mathbb{E}_0[E_+ E_- \mid W_1 = x] = 4 \int_{\max(0,x)}^\infty \int_{\max(0,-x)}^\infty (2a - x)(2b + x)\,\mathbb{P}(A \ge a, B \ge b \mid W_1 = x)\,db\,da.
+\]
+By the two-barrier Brownian bridge reflection principle (Feller, 1951; Rogers \& Satchell, 1991), for $a > \max(0,x)$ and $b > \max(0,-x)$,
+\[
+  \mathbb{P}(A \ge a, B \ge b \mid W_1 = x) = \sum_{k=1}^\infty \left[e^{-2k(a+b)(k(a+b)-x)} + e^{-2k(a+b)(k(a+b)+x)} - e^{-2(k(a+b)+b)(k(a+b)+b+x)} - e^{-2(k(a+b)+a)(k(a+b)+a-x)}\right],
+\]
+because in the alternating image series for $\mathbb{P}(A<a, B<b \mid x) = 1 - \sum_{j \ge 1}[\dots]$, the $k=0$ positive image gives $+1$ (so $1$ cancels) while the two nearest negative images $e^{-2b(b+x)} + e^{-2a(a-x)} = \mathbb{P}(B\ge b\mid x) + \mathbb{P}(A\ge a\mid x)$ supply the one-barrier tails in $\mathbb{P}(A\ge a, B\ge b\mid x) = \mathbb{P}(A\ge a\mid x) + \mathbb{P}(B\ge b\mid x) - 1 + \mathbb{P}(A<a, B<b\mid x)$, leaving exactly the stated $k \ge 1$ joint-tail series.
+
+Substitute $r = a+b > 0$, $t = a/r \in (0,1)$, and $s = -x/r$ ($x = -rs$). The domain $a \ge \max(0,x),\, b \ge \max(0,-x)$ maps onto $(t,s) \in T$ with Jacobian $|\partial(a,b,x)/\partial(r,t,s)| = r^2$, while $2a-x = r(2t+s)$ and $2b+x = r(2-2t-s)$. Under the tilted density $\frac{1}{\sqrt{2\pi}}e^{-x^2/2 + \mu x - \mu^2/2}$, each image exponent combines with $-x^2/2 = -r^2 s^2/2$ into $-r^2 C^2/2$, where $C \in \{2k+s,\, 2k-s,\, 2k+2(1-t)-s,\, 2k+2t+s\}$. Grouping $e^{-\mu r s}$ over $(t,s) \in T$ with its image under the involution $(t,s) \mapsto (1-t,-s)$---which preserves $(2t+s)(2-2t-s)\,dt\,ds$ while swapping $2k+s \leftrightarrow 2k-s$ and $2k+2t+s \leftrightarrow 2k+2(1-t)-s$---combines both positive terms into $I_1(k;\mu)$ and both negative terms into $I_2(k;\mu)$ with factor $2\cosh(\mu r s)$. For every $k \ge 1$ and $(t,s) \in T$, every denominator satisfies $C \ge 2k - 1 \ge 1$ and $|s|/C \le 1$, so substituting $y = r C$ gives the absolute bound $\int_0^\infty r^4 e^{-r^2 C^2/2}|\cosh(\mu r s)|\,dr \le M(\mu) (2k-1)^{-5} = O(k^{-5})$ uniformly on $T$ and locally uniformly for $\mu \in \mathbb{C}$. Since $\sum_{k=1}^\infty k^{-5} < \infty$, Fubini's theorem validates interchanging summation and integration for all $k \ge 1$ and $\mu \in \mathbb{C}$. Evaluating the exact radial integral
+\[
+  \int_0^\infty r^4 e^{-r^2 C^2/2}\cosh(\mu r s)\,dr = \frac{1}{C^5}\int_0^\infty y^4 e^{-y^2/2}\cosh\!\left(\frac{\mu s}{C} y\right)dy = \frac{\sqrt{\pi/2}}{C^5}\,e^{\frac{\mu^2 s^2}{2C^2}}\!\left(3 + 6\frac{\mu^2 s^2}{C^2} + \frac{\mu^4 s^4}{C^4}\right),
+\]
+and multiplying $\frac{1}{2}$ by $4$ (2D IBP), $\frac{1}{\sqrt{2\pi}}e^{-\mu^2/2}$, $2$ (from $2\cosh(\mu r s)$), and $\sqrt{\pi/2}$ gives $\frac{1}{2}\cdot 4 \cdot \frac{1}{\sqrt{2\pi}} \cdot 2 \cdot \sqrt{\frac{\pi}{2}} = 2$, establishing Lemma~\ref{lem:integral}.
+\end{proof}
+
+\section{Theorem~\ref{thm:unified}: Elementary M\"obius--IBP Proof of the Unified Series}
+
+\begin{theorem}[Exact All-$\mu$ Unified Series]\label{thm:unified}
+For every nonzero drift $\mu \in \mathbb{R}\setminus\{0\}$ (and extending as the analytic continuation $F(\mu)$ to all $\mu \in \mathbb{C}\setminus\{0\}$),
+\begin{equation}\label{eq:unified}
+  \operatorname{Var}(RS_1(\mu)) = \frac{1}{2}\!\left(1 - \frac{1}{\mu^2} + \frac{1}{\mu^4}\right) + \sum_{\substack{n=3 \\ n \text{ odd}}}^{\infty} \left[\frac{8}{n^3(n^2-1)^2} + \frac{8(5n^2+3)}{\mu^2\, n (n^2-1)^3} + \frac{16n(-n^4+6n^2+3)}{\mu^4 (n^2-1)^4}\right] e^{-\frac{\mu^2}{2}\left(1 - \frac{1}{n^2}\right)}.
+\end{equation}
+\textit{(Equation~\eqref{eq:unified} is algebraically equivalent to the exponential-series recombination of Fiszeder \& Perczak, 2013, eqs.~D5, B2, B4--B10.)}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Reduction to 1D Integrals of $f^{(4)}$ and $f'''$.}
+Define $f(u) := \exp\bigl(\frac{\mu^2}{2}(u^2 - 1)\bigr)$. Repeated differentiation yields
+\[
+  f'''(u) = \mu^4(3u + \mu^2 u^3)f(u), \qquad
+  f^{(4)}(u) = \mu^4(3 + 6\mu^2 u^2 + \mu^4 u^4)f(u), \qquad
+  g_4(C;s,\mu) = \frac{1}{\mu^4 C^5} f^{(4)}\!\left(\frac{s}{C}\right).
+\]
+In $I_1(k;\mu)$, $g_4(2k+s;s,\mu)$ is independent of $t$. Integrating $(2t+s)(2-2t-s)$ over $t \in [\max(0,-s), \min(1,1-s)]$ using $v = 2t+s$ ($dv = 2dt$) yields $w_1(s) = \frac{1}{3}(2 - 3|s|^2 + |s|^3)$ for $s \in [-1,1]$. Splitting $[-1,1]$ at $0$ and putting $w = -s \in [0,1]$ gives $I_1(k;\mu) = I_1^+(k;\mu) + I_1^-(k;\mu)$:
+\[
+  I_1^+(k;\mu) = \int_0^1 \frac{2-3s^2+s^3}{3\mu^4(2k+s)^5}\,f^{(4)}\!\left(\frac{s}{2k+s}\right)ds, \qquad
+  I_1^-(k;\mu) = \int_0^1 \frac{2-3w^2+w^3}{3\mu^4(2k-w)^5}\,f^{(4)}\!\left(\frac{w}{2k-w}\right)dw.
+\]
+In $I_2(k;\mu)$, changing variables to $v = 2t+s \in [0,2]$ and $s = v - 2t \in [-L(v), L(v)]$ where $L(v) = \min(v, 2-v)$ ($dt\,ds = \frac{1}{2}\,dv\,ds$), evaluating the inner $s$-integral via oddness of $f'''$, and splitting $v \in [0,1]$ ($L(v)=v$) and $v \in [1,2]$ ($w = 2-v$) gives $I_2(k;\mu) = I_2^a(k;\mu) + I_2^b(k;\mu)$:
+\[
+  I_2^a(k;\mu) = \int_0^1 \frac{v(2-v)}{\mu^4(2k+v)^4}\,f'''\!\left(\frac{v}{2k+v}\right)dv, \qquad
+  I_2^b(k;\mu) = \int_0^1 \frac{w(2-w)}{\mu^4(2k+2-w)^4}\,f'''\!\left(\frac{w}{2k+2-w}\right)dw.
+\]
+
+\textbf{Step 2: Exact M\"obius Linearization.}
+Substituting $u$ equal to the argument of $f^{(4)}$ or $f'''$ ($u = \frac{s}{2k+s}$, $u = \frac{w}{2k-w}$, $u = \frac{v}{2k+v}$, $u = \frac{w}{2k+2-w}$ respectively) clears $(1 \mp u)$ identically and leaves exact polynomials of degree $\le 3$ and degree $2$:
+\begin{align*}
+  Q_1^+(k)(u) &:= \frac{2(1-u)^3 - 3(2ku)^2(1-u) + (2ku)^3}{3(2k)^4} = \frac{2 - 6u + (6 - 12k^2)u^2 + (-2 + 12k^2 + 8k^3)u^3}{3(2k)^4}, \\
+  Q_1^-(k)(u) &:= \frac{2(1+u)^3 - 3(2ku)^2(1+u) + (2ku)^3}{3(2k)^4} = \frac{2 + 6u + (6 - 12k^2)u^2 + (2 - 12k^2 + 8k^3)u^3}{3(2k)^4}, \\
+  Q_2^a(k)(u) &:= \frac{2u\bigl(1 - (k+1)u\bigr)}{(2k)^2}, \qquad
+  Q_2^b(k)(u) := \frac{2u(1 - ku)}{(2k+2)^2}.
+\end{align*}
+
+\textbf{Step 3: Zero-Remainder Finite Integration by Parts.}
+Since $\deg Q_1^\pm \le 3$ and $\deg Q_2^{a,b} = 2$, integrating by parts four (resp.\ three) times leaves zero remainder:
+\[
+  \frac{1}{\mu^4}\int Q_1(u) f^{(4)}(u)\,du = f(u)\,\mathcal{A}_4(Q_1, u), \qquad
+  \frac{1}{\mu^4}\int Q_2(u) f'''(u)\,du = f(u)\,\mathcal{A}_3(Q_2, u),
+\]
+where
+\[
+  \mathcal{A}_4(Q,u) = \mu^2 u^3 Q(u) + \bigl(3u Q(u) - u^2 Q'(u)\bigr) + \frac{u Q''(u) - Q'(u)}{\mu^2} - \frac{Q'''(u)}{\mu^4}, \qquad
+  \mathcal{A}_3(Q,u) = u^2 Q(u) + \frac{Q(u) - u Q'(u)}{\mu^2} + \frac{Q''(u)}{\mu^4}.
+\]
+
+\textbf{Step 4: Boundary Evaluation \& Closed-Form Algebraic Reduction.}
+Consider $S_K(\mu) := 2\sum_{k=1}^K [I_1^+(k) + I_1^-(k) - I_2^a(k) - I_2^b(k)]$.
+At $u = 0$, $f(0) = e^{-\mu^2/2}$, all $u, u^2, u^3$ terms vanish, $(Q_1^+)'(0)$ cancels $(Q_1^-)'(0)$, and the $\mu^{-4}$ lower-endpoint contributions telescope explicitly to $2e^{-\mu^2/2}\mu^{-4}\bigl(-\frac{1}{K+1}+\frac{1}{(K+1)^2}\bigr) \to 0$. At the isolated $n=1$ boundary ($k=1$, upper endpoint $u=1$ of $I_1^-(1)$), $f(1)=1$ gives $2\mathcal{A}_4(Q_1^-(1), 1) = \frac{1}{2}(1 - \mu^{-2} + \mu^{-4})$. At each paired odd-$n$ node ($u = 1/n$, $n = 2k+1$, $1 \le k \le K$), setting $a := n-1 = 2k$, $b := n+1 = 2k+2$, $d := ab = n^2-1$ gives $Q_1^+(\frac{1}{n}) = Q_1^-(\frac{1}{n}) = 0$,
+\begin{align*}
+  (Q_1^+)'\!\left(\tfrac{1}{n}\right) &= -\frac{1}{na^2}, & (Q_1^+)''\!\left(\tfrac{1}{n}\right) &= \frac{4}{a^3}, & (Q_1^+)''' &= \frac{2n(n^2-3)}{a^4}, \\
+  (Q_1^-)'\!\left(\tfrac{1}{n}\right) &= -\frac{1}{nb^2}, & (Q_1^-)''\!\left(\tfrac{1}{n}\right) &= -\frac{4}{b^3}, & (Q_1^-)''' &= \frac{2n(n^2-3)}{b^4}, \\
+  Q_2^a\!\left(\tfrac{1}{n}\right) &= \frac{1}{n^2 a}, & (Q_2^a)'\!\left(\tfrac{1}{n}\right) &= -\frac{2}{na^2}, & (Q_2^a)'' &= -\frac{2b}{a^2}, \\
+  Q_2^b\!\left(\tfrac{1}{n}\right) &= \frac{1}{n^2 b}, & (Q_2^b)'\!\left(\tfrac{1}{n}\right) &= \frac{2}{nb^2}, & (Q_2^b)'' &= -\frac{2a}{b^2}.
+\end{align*}
+Combining $B_n(\mu) := 2[\mathcal{A}_4(Q_1^+(k),\frac{1}{n}) + \mathcal{A}_4(Q_1^-(k+1),\frac{1}{n}) - \mathcal{A}_3(Q_2^a(k),\frac{1}{n}) - \mathcal{A}_3(Q_2^b(k),\frac{1}{n})]$ yields order $\mu^0$: $\frac{8}{n^3 d^2}$; order $\mu^{-2}$: $\frac{8(5n^2+3)}{\mu^2 n d^3}$; order $\mu^{-4}$: $\frac{16n(-n^4+6n^2+3)}{\mu^4 d^4}$, each multiplied by $f(1/n) = e^{-\frac{\mu^2}{2}(1-n^{-2})}$. Finally, subtracting the artificially paired $k=K+1$ upper endpoint at $N_K = 2K+1$ removes terms of orders $O(K^{-5})$, $O(K^{-3})$, and $O(K^{-1})$, which vanish as $K \to \infty$.
+\end{proof}
+
+\section{Theorem~\ref{thm:oddzeta}: All-Orders Odd-Zeta Cancellation \& Three-Binomial Formula}
+
+Recall the Dirichlet lambda function for odd integers $s = 2j+1 \ge 3$:
+\[
+  \lambda(2j+1) := \sum_{\substack{n=1 \\ n \text{ odd}}}^{\infty} \frac{1}{n^{2j+1}} = \left(1 - 2^{-(2j+1)}\right)\zeta(2j+1).
+\]
+
+\begin{theorem}[All-Orders Odd-Zeta Purity \& Exact 3-Binomial Formula]\label{thm:oddzeta}
+$\operatorname{Var}(RS_1(\mu))$ extends to an entire even function $F(\mu) = \sum_{m=0}^{\infty} c_{2m}\,\mu^{2m}$ on $\mathbb{C}$ whose Taylor coefficients satisfy:
+\begin{enumerate}
+  \item \textit{(Orders $m=0, 1$, recovering Fiszeder \& Perczak, 2013, eq.~25):}
+  \[
+    c_0 = 1 - 4\ln 2 + 2\lambda(3) = 1 - 4\ln 2 + \frac{7}{4}\zeta(3), \qquad
+    c_2 = -\frac{4}{3}\ln 2 - \lambda(3) + 2\lambda(5) = -\frac{4}{3}\ln 2 - \frac{7}{8}\zeta(3) + \frac{31}{16}\zeta(5).
+  \]
+  \item \textit{(All Orders $m \ge 2$ --- Complete Odd-Zeta Cancellation):} Every rational constant, $\ln 2$, and even zeta value $\zeta(2j) \in \mathbb{Q}\pi^{2j}$ cancels identically. For every integer $m \ge 2$,
+  \begin{equation}\label{eq:threebinom}
+    c_{2m} = \sum_{j=1}^{m+1} \gamma_{m,j}\,\lambda(2j+1), \qquad
+    \gamma_{m,j} = \frac{(-1)^{m+j}}{2^{m-2}\,(m+2)!}\left[\binom{m-2}{j-1} - (5m+4)\binom{m-2}{j-2} - (m+1)(2m+1)\binom{m-2}{j-3}\right],
+  \end{equation}
+  \textit{(agreeing with Fiszeder \& Perczak, 2013, eq.~25 for $m=2,3,4$ and generalizing to all $m \ge 2$),} with $\binom{n}{r} = 0$ for $r < 0$ or $r > n$, and exact $n=1$ sum-rule nullification $\sum_{j=1}^{m+1} \gamma_{m,j} = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $x = \mu^2 / 2$, $d = n^2 - 1$, $z = 1/n^2$, and denote the odd-$n$ summand of~\eqref{eq:unified} by $S_n(\mu)$. Direct telescoping gives $[x^{-2}] S_n = \frac{2(k+1)^2 - 1}{8(k+1)^4} - \frac{2k^2 - 1}{8k^4}$ and $[x^{-1}] S_n = \frac{1}{4k^2} - \frac{1}{4(k+1)^2}$, summing to $-\frac{1}{8}$ and $+\frac{1}{4}$ and canceling $\frac{1}{8x^2} - \frac{1}{4x}$ identically. At orders $x^0$ and $x^1$, partial fractions $\frac{1}{n(n^2-1)} = \frac{1}{2(n-1)} + \frac{1}{2(n+1)} - \frac{1}{n}$ telescope to $\frac{3}{4} - \ln 2$, yielding $c_0$ and $c_2$. For every $m \ge 2$, combining the three exponential series gives
+\[
+  [x^m] S_n = \frac{4(-1)^m}{(m+2)!}\,\frac{d^{m-2}}{n^{2m+3}}\Bigl[-n^4 - (5m+4)n^2 + (m+1)(2m+1)\Bigr]
+  = \frac{4(-1)^m}{(m+2)!}\,\frac{(1-z)^{m-2}}{n^3}\Bigl[-1 - (5m+4)z + (m+1)(2m+1)z^2\Bigr].
+\]
+Uniformly boundedness $|[x^m]S_n| \le \frac{8}{m!\,n^3}$ validates Fubini interchange for all $x \in \mathbb{C}$, proving entireness. Expanding $(1-z)^{m-2}$ and summing $\sum_{\text{odd }n\ge 3} n^{-(2j+1)} = \lambda(2j+1) - 1$: the $-1$ constant evaluates the polynomial factor at $z = 1$, which is zero for $m \ge 3$ via $(1-1)^{m-2}=0$ and for $m=2$ via $-1 - 14 + 15 = 0$. Hence $\sum_{j=1}^{m+1}\gamma_{m,j} = 0$, every rational constant cancels identically, zero $\ln 2$ or $\zeta(2j)$ survives, and~\eqref{eq:threebinom} holds for all $m \ge 2$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Exact Taylor coefficients $c_{2m}$ ($m = 0 \dots 6$) verified in \texttt{fractions.Fraction} and $110$-digit \texttt{Decimal}. Rows $m=0..4$ match Fiszeder \& Perczak (2013, eq.~25) identically; $110$-digit evaluation confirms $(-1)^{m-1}$ sign alternation across all $1 \le m \le 25$ ($c_{50} = +2.3652433354307474\times 10^{-37}$).}
+\label{tab:taylor}
+\scriptsize
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$m$ & Order & Exact $\lambda(2j+1)$ Basis & 16-Digit Value \\
+\midrule
+0 & $c_0$ & $1 - 4\ln 2 + 2\lambda(3)$ & $+3.310108582895088\times 10^{-1}$ \\
+1 & $c_2$ & $-\frac{4}{3}\ln 2 - \lambda(3) + 2\lambda(5)$ & $+3.305149457904049\times 10^{-2}$ \\
+2 & $c_4$ & $-\frac{1}{24}\lambda(3) - \frac{7}{12}\lambda(5) + \frac{5}{8}\lambda(7)$ & $-4.502468317122971\times 10^{-3}$ \\
+3 & $c_6$ & $\frac{1}{240}\lambda(3) + \frac{3}{40}\lambda(5) - \frac{47}{240}\lambda(7) + \frac{7}{60}\lambda(9)$ & $+4.687599960961902\times 10^{-4}$ \\
+4 & $c_8$ & $-\frac{1}{2880}\lambda(3) - \frac{11}{1440}\lambda(5) + \frac{23}{720}\lambda(7) - \frac{19}{480}\lambda(9) + \frac{1}{64}\lambda(11)$ & $-3.942308138826690\times 10^{-5}$ \\
+5 & $c_{10}$ & $\frac{1}{40320}\lambda(3) + \frac{13}{20160}\lambda(5) - \frac{5}{1344}\lambda(7) + \frac{71}{10080}\lambda(9) - \frac{227}{40320}\lambda(11) + \frac{11}{6720}\lambda(13)$ & $+2.778338674449587\times 10^{-6}$ \\
+6 & $c_{12}$ & $-\frac{1}{645120}\lambda(3) - \frac{1}{21504}\lambda(5) + \frac{221}{645120}\lambda(7) - \frac{47}{53760}\lambda(9) + \frac{227}{215040}\lambda(11) - \frac{199}{322560}\lambda(13) + \frac{13}{92160}\lambda(15)$ & $-1.684092044100799\times 10^{-7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Theorem~\ref{thm:asymptotic}: Exact Real-Drift $\mu^{-4}$ Asymptotic Termination}
+
+\begin{theorem}[Exact Real-Drift Asymptotic Termination]\label{thm:asymptotic}
+For real drift $\mu \in \mathbb{R}$ with $|\mu| \ge 2$, the asymptotic expansion of $\operatorname{Var}(RS_1(\mu))$ in negative powers of $\mu$ terminates identically at $\mu^{-4}$:
+\begin{equation}
+  \operatorname{Var}(RS_1(\mu)) = \frac{1}{2} - \frac{1}{2\mu^2} + \frac{1}{2\mu^4} + R(\mu), \qquad
+  R(\mu) = \left(\frac{1}{216} + \frac{1}{4\mu^2} - \frac{9}{32\mu^4}\right) e^{-\frac{4}{9}\mu^2} + E_5(\mu),
+\end{equation}
+where $|E_5(\mu)| \le 0.04\,e^{-\frac{12}{25}\mu^2}$ for all $\mu \in \mathbb{R}$ with $|\mu| \ge 2$, and every $O(\mu^{-2r})$ Poincar\'e asymptotic term for $r \ge 3$ is identically zero.
+\end{theorem}
+
+\begin{proof}
+Splitting off the $n=3$ summand ($d=8$) yields $R_3(\mu)$ identically. For real $\mu$ with $\mu^2 \ge 4$ and every odd $n \ge 5$, $1 - n^{-2} \ge \frac{24}{25}$, $d \ge \frac{24}{25} n^2$, and $0 < n^4 - 6n^2 - 3 < n^4$, so the coefficient magnitude of the $n$-th term in~\eqref{eq:unified} is bounded by $\frac{8(25/24)^2}{n^7} + \frac{2(5+3/25)(25/24)^3}{n^5} + \frac{(25/24)^4}{n^3} \le \frac{2}{n^3}$. Since $\sum_{\text{odd }n \ge 5} n^{-3} < \frac{1}{125} + \int_5^\infty \frac{dx}{2x^3} = \frac{9}{500} < 0.02$ and $\exp(-\frac{\mu^2}{2}(1-n^{-2})) \le \exp(-\frac{12}{25}\mu^2)$ for $\mu \in \mathbb{R}$, summing over odd $n \ge 5$ yields $|E_5(\mu)| < 0.04\,e^{-\frac{12}{25}\mu^2}$.
+\end{proof}
+
+\begin{remark}[Complex Rays \& Imaginary-Axis Growth Limit]\label{rem:imag}
+Restricting Theorem~\ref{thm:asymptotic} to $\mu \in \mathbb{R}$ (or rays with $\operatorname{Re}(\mu^2) > 0$) is essential. Along the imaginary axis $\mu = iy$ ($y \to \infty$), putting $u = n/y$ converts~\eqref{eq:unified} into a Riemann sum yielding
+\[
+  \lim_{y\to\infty} y^6 e^{-y^2/2} F(iy) = \frac{1}{2}\int_0^\infty \bigl(8u^{-7} - 40u^{-5} - 16u^{-3}\bigr) e^{-1/(2u^2)}\,du = -16,
+\]
+so $F(iy) \sim -16 e^{y^2/2}/y^6$. As a finite-point check, $141$ Taylor terms give $F(8i) \approx -5.3334864769\times 10^9$, whereas the real-axis prefix evaluates at $\mu = 8i$ to $0.5079345703125$.
+\end{remark}
+
+\begin{corollary}[Yang--Zhang Parameter \& Uniformly Bounded Hybrid Evaluator]\label{cor:hybrid}
+\begin{enumerate}
+  \item Under physical drift $b$, diffusion $\sigma$, and intraday horizon $t$ ($\mu = b\sqrt{t}/\sigma$), Yang \& Zhang (2000, eq.~10 \& Appendix~B) assume independent periods under the common Brownian model, independence of $V_O$ from $(V_C, V_{\mathrm{RS}})$, and $\operatorname{Cov}(V_C, V_{\mathrm{RS}}) = 0$ (via $\mathbb{E}[RS_i \mid W_1] = \sigma^2$). Under these hypotheses, $\alpha(\mu) = 1 + \operatorname{Var}(RS_1(\mu)) = \frac{3}{2} - \frac{1}{2\mu^2} + \frac{1}{2\mu^4} + O(e^{-\frac{4}{9}\mu^2})$ determines the optimal mixing weight $k_{\mathrm{opt}}(q,\mu) = \frac{\alpha(\mu) - 1}{\alpha(\mu) + (q+1)/(q-1)}$ ($q > 1$).
+  \item For truncated odd-$n$ summation up to odd $N_{\max}$ ($L := N_{\max} + 1$), Euler--Maclaurin expansion gives
+  \[
+    T_N(\mu) = e^{-\mu^2/2}\left[-\frac{4}{\mu^4 L^2} + \frac{4/\mu^2 + 8/\mu^4}{L^4} + \frac{13}{6\, L^6} + \dots\right] \quad \left(\text{leading omitted term } \frac{13}{6}e^{-\mu^2/2}L^{-6}\right).
+  \]
+  Retaining the $L^{-2}$ and $L^{-4}$ terms across $(N_{\max}=3001,\, |\mu|\in[1.8,3))$, $(1201,\, [3,5.5))$, and $(201,\, |\mu|\ge 5.5)$ yields a uniform full truncation bound $< 8.63\times 10^{-21}$ (worst case $8.6102\times 10^{-21}$ at $\mu=5.5$). Pairing with $\sum_{m=0}^{25} c_{2m}\mu^{2m}$ for $|\mu| < 1.8$ achieves $7.50\times 10^{-17}$ max binary64 error on the tested $1{,}601$-point grid over $[0, 8]$ ($\sim 1.02\times 10^{-16}$ can occur at off-grid binary64 inputs due to IEEE-754 rounding).
+\end{enumerate}
+\end{corollary}
+
+\section{Independent Verification, Error Audit, \& Benchmark Summary}
+
+All symbolic identities, bounds, and numerical evaluations were verified in \texttt{prove\_odd\_zeta\_master\_theorem.py}:
+\begin{itemize}
+  \item \textbf{Symbolic \& Analytic Cross-Checks:} \texttt{fractions.Fraction} gives zero error on 14 boundary derivatives and $u=1/n$ identities ($k=1..20$), small-$\mu$ telescoping ($k=1..20$), $u=0$ checks ($k=1..30$), $n=1$ nullification ($m=2..25$), and Girsanov--Hermite moments ($m=0..8$). The $141$-term $110$-digit \texttt{Decimal} Taylor series agrees with Theorem~\ref{thm:unified} to $|{\mathrm{err}}| \approx 5.07\times 10^{-38}$ at $\mu=8$.
+  \item \textbf{Dense $1{,}601$-Point Grid & 2D Gauss--Legendre Audit:} Across $[0, 8]$ ($0.005$ spacing), maximum binary64 hybrid error vs.\ $110$-digit \texttt{Decimal} is $7.50\times 10^{-17}$ (at $\mu = 2.345$; $\approx 3.61\times 10^{-17}$ on the 12 sampled grid points). Against 2D Gauss--Legendre ($n_{\mathrm{gl}}=64, k_{\max}=350$; paired reflection tail $O_\mu(k_{\max}^{-5})$), max discrepancy across $\mu \le 6$ is $1.49\times 10^{-14}$ ($1.07\times 10^{-13}$ at $\mu = 12$). Direct-series summation yields $R(8) = 3.769263\times 10^{-15}$ ($R(8)/R_3(8) = 1.004110$) and $|E_5(8)| = 1.543\times 10^{-17} \le 1.822\times 10^{-15}$.
+  \item \textbf{Timing Comparison (\texttt{macOS-27.0-arm64}, Python \texttt{3.14.8}, NumPy \texttt{2.5.3}):} At $\mu = 3.5$, the hybrid evaluator runs in $20.26 \pm 5.04\ \mu\mathrm{s/eval}$ vs.\ $11.60 \pm 0.51\ \mathrm{ms/eval}$ for the tested precomputed $56\times 56$ ($k_{\max}=120$) 2D Gauss--Legendre configuration ($|\mathrm{diff}| = 2.31\times 10^{-14}$, $573\times$ faster).
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_odd_zeta_master_theorem.png}
+\caption{Drifted Rogers--Satchell variance curve vs.\ exact real-$\mu$ $\mu^{-4}$ asymptote (Panel~A), Gaussian decay of remainder $R(\mu)$ (Panel~B), all-orders integer kernel $T_{m,j}$ of odd-zeta coefficients (Panel~C), and exponential convergence with hybrid benchmark comparison (Panel~D).}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Exact variance, 2D Gauss--Legendre comparison, and direct-series remainders ($R(\mu)$ and $|E_5(\mu)|$ vs.\ $0.04\,e^{-\frac{12}{25}\mu^2}$).}
+\label{tab:audit}
+\scriptsize
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$|\mu|$ & Hybrid $\operatorname{Var}(RS_1)$ & 2D GL ($64\times 64$) & $|\text{Hybrid}-\text{GL}|$ & Direct $R(\mu)$ & $R(\mu)/R_3(\mu)$ & $|E_5(\mu)| \le 0.04 e^{-\frac{12}{25}\mu^2}$ \\
+\midrule
+0.00 & 0.331010858289509 & 0.331010858289494 & $1.45\times 10^{-14}$ & --- & --- & --- \\
+0.50 & 0.338999500715622 & 0.338999500715609 & $1.32\times 10^{-14}$ & $-6.161000$ & --- & --- \\
+1.00 & 0.359991839941571 & 0.359991839941562 & $8.88\times 10^{-15}$ & $-1.400082\times 10^{-1}$ & --- & --- \\
+2.00 & 0.413363890642672 & 0.413363890642670 & $2.16\times 10^{-15}$ & $+7.113891\times 10^{-3}$ & 0.849434 & $1.261\times 10^{-3} \le 5.864\times 10^{-3}$ \\
+3.00 & 0.451141841219758 & 0.451141841219755 & $3.05\times 10^{-15}$ & $+5.245573\times 10^{-4}$ & 0.989793 & $5.409\times 10^{-6} \le 5.320\times 10^{-4}$ \\
+4.00 & 0.470718972430596 & 0.470718972430591 & $5.05\times 10^{-15}$ & $+1.584743\times 10^{-5}$ & 1.013842 & $2.164\times 10^{-7} \le 1.848\times 10^{-5}$ \\
+6.00 & 0.486496914872792 & 0.486496914872777 & $1.49\times 10^{-14}$ & $+1.292545\times 10^{-9}$ & 1.011327 & $1.448\times 10^{-11} \le 1.252\times 10^{-9}$ \\
+8.00 & 0.492309570312504 & 0.492309570312470 & $3.39\times 10^{-14}$ & $+3.769263\times 10^{-15}$ & 1.004110 & $1.543\times 10^{-17} \le 1.822\times 10^{-15}$ \\
+10.00 & 0.495050000000000 & 0.495049999999937 & $6.27\times 10^{-14}$ & $+3.546748\times 10^{-22}$ & 1.001053 & $3.729\times 10^{-25} \le 5.701\times 10^{-23}$ \\
+12.00 & 0.496551890432099 & 0.496551890431992 & $1.07\times 10^{-13}$ & $+1.018976\times 10^{-30}$ & 1.000203 & $2.068\times 10^{-34} \le 3.834\times 10^{-32}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments}
+This research was conducted at the Universal Dojo Mathematical Research Lab by Steven Sanders, with symbolic verification scripts, high-precision numerical quadrature checks, and manuscript preparation assisted by Antigravity (Google DeepMind, Session ID \texttt{9ae37a1e-0df8-4860-9e42-fdfbb16278b7}). We gratefully acknowledge independent automated peer referee feedback from OpenAI Codex CLI (\texttt{gpt-6.1-sol}), which identified the Fiszeder \& Perczak (2013) prior-art overlap, imaginary-axis domain restriction on Theorem~\ref{thm:asymptotic}, two-term $L^{-4}$ tail correction, and binary64 cancellation in naive remainder subtraction.
+
+\begin{thebibliography}{7}
+\bibitem{feller1951} Feller, W. (1951). The asymptotic distribution of the range of sums of independent random variables. \textit{The Annals of Mathematical Statistics}, 22(3), 427--432.
+\bibitem{fp2013} Fiszeder, P., \& Perczak, G. (2013). A new look at variance estimation based on low, high and closing prices taking into account the drift. \textit{Statistica Neerlandica}, 67(4), 456--481. \texttt{DOI: 10.1111/stan.12017}.
+\bibitem{girsanov1960} Girsanov, I. V. (1960). On transforming a certain class of stochastic processes by absolutely continuous substitution of measures. \textit{Theory of Probability \& Its Applications}, 5(3), 285--301.
+\bibitem{pf2013} Perczak, G., \& Fiszeder, P. (2013). Accuracy of the Rogers--Satchell variance estimator for random walk with drift. \textit{Statistical Review / Przegl\k{a}d Statystyczny}, 60(1), 59--76. \texttt{DOI: 10.59139/ps.2013.01.3}.
+\bibitem{rs1991} Rogers, L. C. G., \& Satchell, S. E. (1991). Estimating variance from high, low and closing prices. \textit{The Annals of Applied Probability}, 1(4), 504--512.
+\bibitem{yz2000} Yang, D., \& Zhang, Q. (2000). Drift-independent volatility estimation based on high, low, open, and close prices. \textit{The Journal of Business}, 73(3), 477--492.
+\bibitem{sanders2026} Sanders, S., \& Antigravity (2026). \textit{Exact Closed-Form Constant of Rogers--Satchell Variance, Drift Curvature, and the Correlated Yang--Zhang (CYZ) Theorem}. Universal Dojo Mathematical Research Lab, GitHub Release \texttt{v1.0.0}.
+\end{thebibliography}
+
+\end{document}
