@@ -20,10 +20,7 @@ import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 import numpy as np
 
-BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
-RESULTS_DIR = BASE_DIR / "results"
-FIGURES_DIR = BASE_DIR / "figures"
-FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+PAPER2_DIR = pathlib.Path(__file__).resolve().parent.parent
 
 
 def gamma_int(m: int, j: int) -> int:
@@ -54,8 +51,6 @@ def direct_remainder(mu: float, n_max: int = 3001) -> float:
     return float(np.sum((term0 + term2 + term4) * ex) + tail)
 
 
-def master_one_line_acc(mu: float, c_floats: list[float]) -> float:
-    amu = abs(mu)
     if amu < 1.8:
         mu2 = amu * amu
         val = 0.0
@@ -69,7 +64,7 @@ def master_one_line_acc(mu: float, c_floats: list[float]) -> float:
 
 
 def main() -> None:
-    data = json.loads((RESULTS_DIR / "odd_zeta_master_results.json").read_text())
+    data = json.loads((PAPER2_DIR / "results" / "odd_zeta_master_results.json").read_text())
     c_floats = [row["value_float"] for row in data["theorem2_taylor_table_m0_to_25"]]
     gl_pts = data["numerical_and_theorem3"]["gl_comparison"]
     conv_table = data["numerical_and_theorem3"]["series_convergence_vs_Nterms"]
@@ -334,7 +329,9 @@ def main() -> None:
     ax.grid(True, color=grid_col, lw=0.7, alpha=0.8)
     ax.legend(loc="lower left", fontsize=8.8, frameon=True, facecolor="#10151d", edgecolor="#2b3444")
 
-    out_png = FIGURES_DIR / "fig_odd_zeta_master_theorem.png"
+    out_dir = PAPER2_DIR / "figures"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_png = out_dir / "fig_odd_zeta_master_theorem.png"
     fig.savefig(out_png, facecolor=bg)
     plt.close(fig)
     print(f"[DONE] Saved 4-panel figure to {out_png}")

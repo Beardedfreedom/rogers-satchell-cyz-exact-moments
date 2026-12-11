@@ -10,7 +10,7 @@
   linkcolor=blue,
   citecolor=blue,
   urlcolor=blue,
-  pdftitle={An Elementary Mobius-IBP Proof, Closed-Form Three-Binomial Odd-Zeta Resummation, and Exact Finite-Tail Bounds for Drifted Rogers-Satchell Variance},
+  pdftitle={An Elementary Mobius-IBP Proof, Closed-Form Three-Binomial Odd-Zeta Resummation, Global Strict Monotonicity, and Exact Finite-Tail Bounds for Drifted Rogers-Satchell Variance},
   pdfauthor={Steven Sanders}
 }
 
@@ -26,7 +26,7 @@
   Universal Dojo Mathematical Research Lab
 }
 
-\date{December 2026 (\texttt{v2.1.0})}
+\date{December 2026 (\texttt{v2.2.0})}
 
 \begin{document}
 \maketitle
@@ -36,12 +36,13 @@
 \textbf{Keywords:} Rogers--Satchell volatility estimator, Yang--Zhang $\alpha(\mu)$, drifted Brownian motion, Fiszeder--Perczak series, odd zeta values, Dirichlet lambda function, Euler--Maclaurin finite-tail bounds
 
 \begin{abstract}
-Perczak and Fiszeder (\textit{Statistical Review}, March 2013, eqs.~15--22, 54, 55) and Fiszeder and Perczak (\textit{Statistica Neerlandica} \textbf{67}, Nov 2013 / online Aug 2013, eqs.~25, D5, B2, B4--B10) derived exact small-drift Taylor coefficients $c_0, c_2, c_4, c_6, c_8$ and auxiliary odd-zeta/exponential series representations for the variance of the drifted unit-variance Rogers--Satchell estimator $RS_1(\mu)$, together with all-orders auxiliary Taylor sums in their Appendix~B. Building on both 2013 papers, we present four self-contained analytical and numerical refinements:
+Perczak and Fiszeder (\textit{Statistical Review}, March 2013, eqs.~15--22, 54, 55) and Fiszeder and Perczak (\textit{Statistica Neerlandica} \textbf{67}, Nov 2013 / online Aug 2013, eqs.~25, D5, B2, B4--B10) derived exact small-drift Taylor coefficients $c_0, c_2, c_4, c_6, c_8$ and auxiliary odd-zeta/exponential series representations for the variance of the drifted unit-variance Rogers--Satchell estimator $RS_1(\mu)$, together with all-orders auxiliary Taylor sums in their Appendix~B. Building on both 2013 papers, we present five self-contained analytical and numerical refinements:
 \begin{enumerate}
   \item \textbf{Elementary M\"obius--IBP Proof (Theorem~\ref{thm:unified}):} Starting from the two-barrier Brownian bridge reflection integral (Lemma~\ref{lem:integral}), a three-step M\"obius linearization and finite integration by parts with zero integral remainder yields the unified odd-integer series representation $F(\mu)$ directly. Here $F(\mu)$ extends to an entire even function on $\mathbb{C}$ agreeing with $\operatorname{Var}(RS_1(\mu))$ for all $\mu \in \mathbb{R}$, with a removable singularity at $\mu = 0$ in~\eqref{eq:unified}.
   \item \textbf{Closed-Form Three-Binomial Odd-Zeta Resummation (Theorem~\ref{thm:oddzeta}):} Resumming $F(\mu) = \sum_{m=0}^\infty c_{2m}\mu^{2m}$ gives an explicit three-binomial formula $c_{2m} = \sum_{j=1}^{m+1}\gamma_{m,j}\lambda(2j+1)$ for all $m \ge 2$ ($\lambda(s) = (1-2^{-s})\zeta(s)$), showing directly via the vanishing of $(1-z)^{m-2}p_m(z)$ at $z=1$ that $c_{2m} \in \operatorname{span}_{\mathbb{Q}}\{\lambda(2j+1) : 1 \le j \le m+1\}$ (this structural identity says nothing about the irrationality or linear independence of odd zeta values).
-  \item \textbf{Half-Plane Bounds, Poincar\'e Termination \& Imaginary-Axis Growth (Theorem~\ref{thm:asymptotic}, Corollary~\ref{cor:term} \& Proposition~\ref{prop:imag}):} Separating the $n=3$ mode gives $|E_5(\mu)| \le 0.04\,e^{-\frac{12}{25}\operatorname{Re}(\mu^2)}$ for all $\mu \in \mathbb{C}$ with $|\mu| \ge 2$ and $\operatorname{Re}(\mu^2) \ge 0$, implying $O(\mu^{-2r})$ asymptotic termination at $\mu^{-4}$ along every ray with $\operatorname{Re}(\mu^2) > 0$; along the imaginary axis, $y^6 e^{-y^2/2} F(iy) = -16 - 160y^{-2} + o(y^{-2})$ rigorously as $y \to \infty$.
-  \item \textbf{Exact Finite-Tail Telescoping \& Strict Two-Sided Bound (Theorem~\ref{thm:finitetail}):} Exact partial-fraction telescoping isolates the $L^{-2} + L^{-4}$ tail $T_N^{(2)}(\mu)$ and proves the strict inequality $0 < \sum_{\text{odd }n > N_{\max}} S_n(\mu) - T_N^{(2)}(\mu) < \frac{13}{6}\frac{e^{-\frac{\mu^2}{2}(1-L^{-2})}}{(1-L^{-2})^4 L^6}$ for every real $\mu \neq 0$ and every odd $N_{\max} \ge 3$ ($L = N_{\max}+1$).
+  \item \textbf{Complex-Ray Bounds, Poincar\'e Termination \& Imaginary-Axis Growth (Theorem~\ref{thm:asymptotic}, Corollary~\ref{cor:term} \& Proposition~\ref{prop:imag}):} Separating the $n=3$ mode gives $|E_5(\mu)| \le 0.04\,e^{-\frac{12}{25}\operatorname{Re}(\mu^2)}$ for all $\mu \in \mathbb{C}$ with $|\mu| \ge 2$ and $\operatorname{Re}(\mu^2) \ge 0$, implying $O(\mu^{-2r})$ asymptotic termination at $\mu^{-4}$ along every ray with $\operatorname{Re}(\mu^2) > 0$; along the imaginary axis, $y^6 e^{-y^2/2} F(iy) = -16 - 160y^{-2} + O(y^{-4})$ rigorously as $y \to \infty$.
+  \item \textbf{Exact Finite-Tail Telescoping \& Strict Two-Sided Bound (Theorem~\ref{thm:finitetail}):} Exact partial-fraction telescoping isolates the $L^{-2} + L^{-4}$ tail $T_N^{(2)}(\mu)$ and proves $0 < \sum_{\text{odd }n > N_{\max}} S_n(\mu) - T_N^{(2)}(\mu) < \frac{13}{6}\frac{e^{-\frac{\mu^2}{2}(1-L^{-2})}}{(1-L^{-2})^4 L^6}$ for every real $\mu \neq 0$ and every odd $N_{\max} \ge 3$ ($L = N_{\max}+1$).
+  \item \textbf{Global Strict Monotonicity \& Exact Variance Range (Theorem~\ref{thm:monotone}):} Combining a pure rational-interval Bernstein certificate on $x = \mu^2/2 \in [0, 2.5]$ ($|\mu| \in [0, \sqrt{5}]$) with uniform series bounds on $[2.5, \infty)$ ($|\mu| \ge \sqrt{5}$) proves $\frac{d}{d\mu}\operatorname{Var}(RS_1(\mu)) > 0$ for all $\mu > 0$, establishing the exact global Yang--Zhang parameter range $\alpha(\mu) \in [2 - 4\ln 2 + \frac{7}{4}\zeta(3),\, \frac{3}{2})$.
 \end{enumerate}
 \end{abstract}
 
@@ -57,8 +58,9 @@ In foundational work overlooked in our earlier preprint (Sanders, 2026), Perczak
 \begin{enumerate}
   \item A short, self-contained elementary M\"obius--IBP derivation directly yielding the unified odd-integer series~\eqref{eq:unified} from the reflection integral;
   \item A compact closed-form three-binomial resummation $\gamma_{m,j}$ showing directly via $\bigl[(1-z)^{m-2}p_m(z)\bigr]_{z=1} = 0$ that $c_{2m} \in \operatorname{span}_{\mathbb{Q}}\{\lambda(2j+1) : 1 \le j \le m+1\}$ for every $m \ge 2$ without any rational constant, $\ln 2$, or $\zeta(2j)$ term;
-  \item Explicit half-plane bounds $|E_5(\mu)| \le 0.04\,e^{-\frac{12}{25}\operatorname{Re}(\mu^2)}$ ($|\mu| \ge 2$, $\operatorname{Re}(\mu^2) \ge 0$) alongside a rigorous proof that $y^6 e^{-y^2/2} F(iy) = -16 - 160y^{-2} + o(y^{-2})$ along the imaginary axis; and
-  \item An exact finite-tail telescoping theorem establishing strict, completely explicit two-sided bounds on the two-term Euler--Maclaurin tail $T_N^{(2)}(\mu)$ for every real $\mu \neq 0$ and odd cutoff $N_{\max} \ge 3$.
+  \item Explicit half-plane bounds $|E_5(\mu)| \le 0.04\,e^{-\frac{12}{25}\operatorname{Re}(\mu^2)}$ ($|\mu| \ge 2$, $\operatorname{Re}(\mu^2) \ge 0$) alongside a rigorous proof that $y^6 e^{-y^2/2} F(iy) = -16 - 160y^{-2} + O(y^{-4})$ along the imaginary axis;
+  \item An exact finite-tail telescoping theorem establishing strict, completely explicit two-sided bounds on the two-term Euler--Maclaurin tail $T_N^{(2)}(\mu)$ for every real $\mu \neq 0$ and odd cutoff $N_{\max} \ge 3$; and
+  \item A complete elementary proof of global strict monotonicity $\frac{d}{d\mu}\operatorname{Var}(RS_1(\mu)) > 0$ ($\mu > 0$) pinning down the exact range $\alpha(\mu) \in [2 - 4\ln 2 + \frac{7}{4}\zeta(3),\, \frac{3}{2})$.
 \end{enumerate}
 
 \section{Self-Contained Integral Representation (Lemma~\ref{lem:integral})}
@@ -119,12 +121,12 @@ The entire even function $F(\mu) = \sum_{m=0}^{\infty} c_{2m}\,\mu^{2m}$ on $\ma
 \end{theorem}
 
 \begin{proof}
-Set $x = \mu^2 / 2$, $d = n^2 - 1$, $z = 1/n^2$. Orders $x^{-2}, x^{-1}$ telescope cleanly ($O(k^{-3}), O(k^{-5})$) to cancel the algebraic prefix; partial fractions at $x^0, x^1$ yield $c_0 = \frac{1}{2} + (\frac{1}{2} - 4\ln 2 + 2\lambda(3))$ and (carrying $2^{-1}$ from $x=\mu^2/2$) $c_2 = \frac{1}{2}\sum[x^1]S_n$. For $m \ge 2$, $\frac{d^{m-2}}{n^{2m+3}} = n^{-3}(1-z)^{m-2}z^2$ cancels $n^4 = z^{-2}$ in $[x^m]S_n$ to yield $\frac{4(-1)^m}{(m+2)!n^3}(1-z)^{m-2}p_m(z)$ with $p_m(z) = -1 - (5m+4)z + (m+1)(2m+1)z^2$. Since $|[x^m]S_n| \le \frac{8}{m!n^3}$ (with convergent orders $m \in \{-2,-1,0,1\}$), Fubini interchange applies for all $x \in \mathbb{C}$, and $\sum_{\text{odd }n \ge 3} n^{-(2j+1)} = \lambda(2j+1)-1$ kills the $-1$ rational part because $\bigl[(1-z)^{m-2}p_m(z)\bigr]_{z=1} = 0$ for all $m \ge 2$.
+Set $x = \mu^2 / 2$, $d = n^2 - 1$, $z = 1/n^2$. Orders $x^{-2}, x^{-1}$ telescope cleanly ($O(k^{-5}), O(k^{-3})$) to cancel the algebraic prefix; partial fractions at $x^0, x^1$ yield $c_0 = \frac{1}{2} + (\frac{1}{2} - 4\ln 2 + 2\lambda(3))$ and (carrying $2^{-1}$ from $x=\mu^2/2$) $c_2 = \frac{1}{2}\sum[x^1]S_n$. For $m \ge 2$, $\frac{d^{m-2}}{n^{2m+3}} = n^{-3}(1-z)^{m-2}z^2$ cancels $n^4 = z^{-2}$ in $[x^m]S_n$ to yield $\frac{4(-1)^m}{(m+2)!n^3}(1-z)^{m-2}p_m(z)$ with $p_m(z) = -1 - (5m+4)z + (m+1)(2m+1)z^2$. Since $|[x^m]S_n| \le \frac{8}{m!n^3}$ (with convergent orders $m \in \{-2,-1,0,1\}$), Fubini interchange applies for all $x \in \mathbb{C}$, and $\sum_{\text{odd }n \ge 3} n^{-(2j+1)} = \lambda(2j+1)-1$ kills the $-1$ rational part because $\bigl[(1-z)^{m-2}p_m(z)\bigr]_{z=1} = 0$ for all $m \ge 2$.
 \end{proof}
 
 \begin{table}[ht]
 \centering
-\caption{Exact Taylor coefficients $c_{2m}$ ($m = 0 \dots 6$) verified in \texttt{fractions.Fraction} and $110$-digit \texttt{Decimal}. Rows $m=0..4$ agree with Fiszeder \& Perczak (2013, eq.~25); $(-1)^{m-1}$ sign alternation holds across $1 \le m \le 25$ ($c_{50} = +2.3652433354307473\times 10^{-37}$).}
+\caption{Exact Taylor coefficients $c_{2m}$ ($m = 0 \dots 6$) verified in \texttt{fractions.Fraction} and high-precision \texttt{Decimal}. Rows $m=0..4$ agree with Fiszeder \& Perczak (2013, eq.~25); $(-1)^{m-1}$ sign alternation holds across $1 \le m \le 25$ ($c_{50} = +2.3652433354307473\times 10^{-37}$).}
 \scriptsize
 \begin{tabular}{@{}rlll@{}}
 \toprule
@@ -141,7 +143,7 @@ $m$ & Order & Exact $\lambda(2j+1)$ Basis & 16-Digit Value \\
 \end{tabular}
 \end{table}
 
-\section{Asymptotic Behavior, Imaginary-Axis Limit, \& Exact Finite-Tail Bounds}
+\section{Asymptotics, Imaginary-Axis Limit, Finite-Tail Bounds, \& Global Monotonicity}
 
 \begin{theorem}[Explicit Remainder Decomposition \& Right-Half-Plane Exponential Bound]\label{thm:asymptotic}
 For every $\mu \in \mathbb{C}\setminus\{0\}$,
@@ -171,7 +173,7 @@ Along $\mu = iy$ ($y > 0$),
 \end{proposition}
 
 \begin{proof}
-Put $h = 2/y$ and $u_k = (2k+1)/y$ on $[h,\infty)$ ($z = y^{-2}u_k^{-2} \le \frac{1}{9}$). Expanding rational weights of $y^6 e^{-y^2/2} S_n(iy)$ around $G(u) := \frac{1}{2}(8u^{-7}-40u^{-5}-16u^{-3})e^{-1/(2u^2)}$ and $G_1(u) := \frac{1}{2}(16u^{-9}-144u^{-7}+32u^{-5})e^{-1/(2u^2)}$ leaves remainder $|\Delta_k| \le C_2 h y^{-4} H_2(u_k)$ with $H_2 \in W^{1,1}(0,\infty)$, giving $\sum |\Delta_k| \le C_2 y^{-4}[h\sum H_2(u_k)] = O(y^{-4})$. Midpoint Euler--Maclaurin gives $O(h^4) = O(y^{-4})$ for $\int_h^\infty G$ (since $G', G'''$ vanish at $0, \infty$) and $O(y^{-4})$ total for $y^{-2} h\sum G_1(u_k)$, while the exact left tail $\int_0^{2/y} G(u)\,du = (\frac{y^4}{4}-y^2-16)e^{-y^2/8} = o(y^{-4})$. Evaluating $\int_0^\infty G = -16$ and $\int_0^\infty G_1 = -160$ via $v = 1/u$ proves Proposition~\ref{prop:imag}.
+Put $h = 2/y$ and $u_k = (2k+1)/y$ on $[h,\infty)$ ($z = y^{-2}u_k^{-2} \le \frac{1}{9}$). Expanding rational weights of $y^6 e^{-y^2/2} S_n(iy)$ around $G(u) := \frac{1}{2}(8u^{-7}-40u^{-5}-16u^{-3})e^{-1/(2u^2)}$ and $G_1(u) := \frac{1}{2}(16u^{-9}-144u^{-7}+32u^{-5})e^{-1/(2u^2)}$ leaves remainder $|\Delta_k| \le C_2 h y^{-4} H_2(u_k)$ with $H_2 \in W^{1,1}(0,\infty)$, giving $\sum |\Delta_k| \le C_2 y^{-4}[h\sum H_2(u_k)] = O(y^{-4})$. Midpoint Euler--Maclaurin on $(0,\infty)$ gives $O(h^4) = O(y^{-4})$ for $\int_h^\infty G$ (since $G'(0)=G'(\infty)=0$ eliminates the $h^2$ term and omitting $(0,h)$ only skips $h G(h/2) = O(y^6 e^{-y^2/2})$) and $O(y^{-4})$ total for $y^{-2} h\sum G_1(u_k)$, while the exact left tail $\int_0^{2/y} G(u)\,du = (\frac{y^4}{4}-y^2-16)e^{-y^2/8} = o(y^{-4})$. Evaluating $\int_0^\infty G = -16$ and $\int_0^\infty G_1 = -160$ via $v = 1/u$ proves Proposition~\ref{prop:imag}.
 \end{proof}
 
 \begin{theorem}[Exact Finite-Tail Telescoping \& Strict Two-Sided Truncation Bound]\label{thm:finitetail}
@@ -183,20 +185,31 @@ Then
 \begin{equation}
   0 < \sum_{\substack{n > N_{\max} \\ n \text{ odd}}} S_n(\mu) - T_N^{(2)}(\mu) < \frac{13}{6}\,\frac{e^{-\frac{\mu^2}{2}(1 - L^{-2})}}{(1 - L^{-2})^4 L^6},
 \end{equation}
-with two-sided asymptotic expansion $T_N^{(2)}(\mu) + e^{-\mu^2/2}(\frac{13}{6 L^6} + O_\mu(L^{-8}))$, where the $\frac{13}{6}L^{-6}$ coefficient is $\mu$-independent.
+and $\sum_{\text{odd }n > N_{\max}} S_n(\mu) = T_N^{(2)}(\mu) + e^{-\mu^2/2}(\frac{13}{6 L^6} + O_\mu(L^{-8}))$, where the $\frac{13}{6}L^{-6}$ coefficient is independent of $\mu$.
 \end{theorem}
 
 \begin{proof}
-Summing the two exact telescoping identities for $\mu^{-4}$ ($\Delta_n(-4/(n-1)^2 + 8/(n-1)^4)$) and $\mu^{-2}$ ($\Delta_n(4/(n-1)^4)$) over odd $n \ge L+1$ leaves $\widetilde{S}_n(\mu) := \sum_{m=0}^\infty \frac{4 x^m}{(m+2)! n^{2m+3} d^4} Q_m(n)$, where $Q_m(n) = (2m^2+11m+13)n^4 - (4m^2+14m+6)n^2 + (m+1)(2m+1)$ satisfies $0 < Q_m(n) < (2m^2+11m+13)n^4$ for all $m \ge 0, n \ge 3$. Using $\frac{13}{2}(m+1)(m+2) - (2m^2+11m+13) = \frac{9}{2}m^2 + \frac{17}{2}m \ge 0$ bounds $\widetilde{S}_n(\mu) < 26 e^{\mu^2/(2L^2)} / [(1-L^{-2})^4 n^7]$. Jensen's midpoint inequality for $t^{-7}$ gives $\sum_{\text{odd }n > N_{\max}} n^{-7} < \frac{1}{12 L^6}$, yielding the strict bound. Moreover, $2 Q_0(n)/(n^3 d^4) = 26 n^{-7} + O(n^{-9})$, $m \ge 1$ terms contribute $O_\mu(n^{-9})$, and $\int_L^\infty |(t^{-7})''|\,dt = O(L^{-8})$ gives $\sum n^{-7} = \frac{1}{12 L^6} + O(L^{-8})$, establishing the $\frac{13}{6L^6} + O_\mu(L^{-8})$ expansion.
+Summing the two exact telescoping identities for $\mu^{-4}$ ($\Delta_n(-4/(n-1)^2 + 8/(n-1)^4)$) and $\mu^{-2}$ ($\Delta_n(4/(n-1)^4)$) over odd $n \ge L+1$ leaves $\widetilde{S}_n(\mu) := \sum_{m=0}^\infty \frac{4 x^m}{(m+2)! n^{2m+3} d^4} Q_m(n)$, where $Q_m(n) = (2m^2+11m+13)n^4 - (4m^2+14m+6)n^2 + (m+1)(2m+1)$ satisfies $0 < Q_m(n) < (2m^2+11m+13)n^4$ for all $m \ge 0, n \ge 3$. Using $\frac{13}{2}(m+1)(m+2) - (2m^2+11m+13) = \frac{9}{2}m^2 + \frac{17}{2}m \ge 0$ bounds $\widetilde{S}_n(\mu) < 26 e^{\mu^2/(2L^2)} / [(1-L^{-2})^4 n^7]$. Jensen's midpoint inequality for $t^{-7}$ gives $\sum_{\text{odd }n > N_{\max}} n^{-7} < \frac{1}{12 L^6}$, yielding the strict bound (already reaching ratio $0.999999$ at $\mu=1.8, N_{\max}=3001$). Moreover, $2 Q_0(n)/(n^3 d^4) = 26 n^{-7} + O(n^{-9})$, $m \ge 1$ terms contribute $O_\mu(n^{-9})$, and $\int_L^\infty |(t^{-7})''|\,dt = O(L^{-8})$ gives $\sum n^{-7} = \frac{1}{12 L^6} + O(L^{-8})$, establishing the $\frac{13}{6L^6} + O_\mu(L^{-8})$ expansion.
+\end{proof}
+
+\begin{theorem}[Global Strict Monotonicity & Exact Variance Range]\label{thm:monotone}
+Write $F(\mu) = \Phi(\mu^2/2)$ for real $\mu$. For every $x > 0$, $\Phi'(x) > 0$, so $\frac{d}{d\mu}\operatorname{Var}(RS_1(\mu)) = \mu\,\Phi'(\mu^2/2) > 0$ for all $\mu > 0$. Consequently, $\operatorname{Var}(RS_1(\mu))$ is strictly increasing on $[0,\infty)$ with exact global range
+\begin{equation}
+  \operatorname{Var}(RS_1(\mu)) \in \left[1 - 4\ln 2 + \frac{7}{4}\zeta(3),\ \frac{1}{2}\right), \qquad \alpha(\mu) = 1 + \operatorname{Var}(RS_1(\mu)) \in \left[2 - 4\ln 2 + \frac{7}{4}\zeta(3),\ \frac{3}{2}\right) \qquad \forall \mu \in \mathbb{R}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $x = \mu^2/2 > 0$, $d_m := 2^m c_{2m}$, and split $[0,\infty)$ at $x = 5/2$. On $x \ge 5/2$, Weierstrass $M$-test termwise differentiation with exact constant $c_5 = \frac{13055}{6912} < 1.89$ gives $\frac{1-1/x}{4} \ge 0.15$, $x^2|R_3'(x)| < g(5/2) = \frac{1423}{3888}e^{-20/9} < 0.04$, and $x^2|E_5'(x)| \le \frac{2611}{12288}e^{-12/5} < 0.02$, so $x^2\Phi'(x) > 0.15 - 0.04 - 0.02 = 0.09 > 0$. On $x \in [0, 5/2]$, expressing $P_{10}(\frac{5}{2}t) = \sum_{m=1}^{10} m d_m (\frac{5}{2}t)^{m-1}$ in degree-9 Bernstein form gives every coefficient $b_j > 0.019522 > 0.0195$ (certified via pure \texttt{fractions.Fraction} interval enclosures), whereas $|d_m| < 0.42/m!$ bounds $|\sum_{m=11}^\infty m d_m x^{m-1}| < 0.00143$, giving $\Phi'(x) > 0.0195 - 0.00143 > 0.018 > 0$.
 \end{proof}
 
 \begin{corollary}[Yang--Zhang $\alpha(\mu)$, Plug-In Tradeoff & Branch Tail Bounds]\label{cor:hybrid}
-Under the Yang--Zhang (2000, eq.~10 \& Appendix~B) assumptions, $\alpha(\mu) = 1 + \operatorname{Var}(RS_1(\mu)) = \frac{3}{2} - \frac{1}{2\mu^2} + \frac{1}{2\mu^4} + O(e^{-\frac{4}{9}\mu^2})$ enters $k_{\mathrm{opt}}(q,\mu) = \frac{\alpha(\mu)-1}{\alpha(\mu)+(q+1)/(q-1)}$ ($q>1$) at specified drift $\mu$ (on $[0,12]$, $\alpha(\mu)$ is observed in $[\alpha(0), 1.5)$ with $\alpha(0) \approx 1.3310108583$; since $\alpha(\mu)-\alpha(0)\approx 0.033\mu^2$ while plug-in $\hat{\mu}$ has SE $\sim q^{-1/2}$, empirical plug-in gains are small unless drift is large or pooled). Evaluating Theorem~\ref{thm:finitetail} across $(N_{\max}=3001,\, |\mu|\in[1.8,3))$, $(1201,\, [3,5.5))$, $(201,\, |\mu|\ge 5.5)$ proves exact-arithmetic truncation errors $< 5.86\times 10^{-22}$, $< 7.99\times 10^{-21}$, and $< 8.62\times 10^{-21}$ ($8.6136\times 10^{-21}$ at $\mu=5.5$), paired with $\sum_{m=0}^{25} c_{2m}\mu^{2m}$ for $|\mu| < 1.8$ (remainder $< 6.96\times 10^{-26}$).
+Under the Yang--Zhang (2000, eq.~10 \& Appendix~B) assumptions (using unit-time normalized variance; raw period-$t$ scaling cancels in $k_{\mathrm{opt}}$), $\alpha(\mu) = 1 + \operatorname{Var}(RS_1(\mu)) = \frac{3}{2} - \frac{1}{2\mu^2} + \frac{1}{2\mu^4} + O(e^{-\frac{4}{9}\mu^2})$ enters $k_{\mathrm{opt}}(q,\mu) = \frac{\alpha(\mu)-1}{\alpha(\mu)+(q+1)/(q-1)}$ ($q>1$), strictly increasing over $[\alpha(0), 1.5)$ with $\alpha(0) \approx 1.3310108583$ (plug-in $\hat{\mu}$ SE $\sim q^{-1/2}$ makes empirical gains small near $\mu=0$ unless $\mu$ is large or pooled). Across $(N_{\max}=3001,\, |\mu|\in[1.8,3))$, $(1201,\, [3,5.5))$, $(201,\, |\mu|\ge 5.5)$, Theorem~\ref{thm:finitetail} proves exact-arithmetic truncation errors $< 5.86\times 10^{-22}$, $< 7.99\times 10^{-21}$, and $< 8.62\times 10^{-21}$ ($8.6136\times 10^{-21}$ at $\mu=5.5$), paired with $\sum_{m=0}^{25} c_{2m}\mu^{2m}$ for $|\mu| < 1.8$ (unconditional Theorem~5 factorial majorant $< 3.1\times 10^{-22}$; tighter signed remainder $< 6.9510\times 10^{-26}$).
 \end{corollary}
 
 \section{Independent Verification, Error Audit, \& Computational Summary}
 
-All identities and bounds were checked in \texttt{prove\_odd\_zeta\_master\_theorem.py}: zero rational error in \texttt{Fraction} across all Theorem 1, 2, and 4 identities; $|\mathrm{err}| \approx 5.07\times 10^{-38}$ at $\mu=8$ against $141$-term $110$-digit \texttt{Decimal}; strict Theorem~\ref{thm:finitetail} inequalities verified at branch boundaries ($5.858288\times 10^{-22} < 5.858294\times 10^{-22}$ at $\mu=1.8$, $8.610217\times 10^{-21} < 8.613574\times 10^{-21}$ at $\mu=5.5$); Theorem~\ref{thm:asymptotic} half-plane bound verified at boundary $\mu=2+2i$ (ratio $0.1073$) and interior $2+i$ ($0.1790$); and Proposition~\ref{prop:imag} verified at $y=8,20,100$ ($100^6 e^{-5000}F(100i) \approx -16.016018$). On the tested $1{,}601$-point grid in $[0,8]$, observed IEEE-754 binary64 discrepancies remain within $\sim 2\ \mathrm{ulp}$ ($7.50\times 10^{-17}$ in our NumPy/bundled \texttt{math.fsum} implementation at $\mu=2.345$; $1.110\times 10^{-16}$ in an independent \texttt{math.fsum} audit; $1.022\times 10^{-16}$ off-grid). Illustrative timing at $\mu=3.5$ ($1{,}000$ vs.\ $20$ calls) gives $18.49 \pm 4.89\ \mu\mathrm{s/eval}$ vs.\ $11.11 \pm 0.40\ \mathrm{ms/eval}$ ($601\times$) against an unoptimized $56\times 56$ ($k_{\max}=120$) Gauss--Legendre baseline.
+All symbolic identities and strict bounds in Theorems~1--5 and Proposition~\ref{prop:imag} are independently verified in the full computational suite \texttt{prove\_odd\_zeta\_master\_theorem.py} (plus SymPy Girsanov--Hermite checks, 2D Gauss--Legendre, Monte Carlo, and NumPy benchmarking) and the zero-dependency Python~3 standard-library verifier \texttt{verify\_zero\_deps\_stdlib.py} (immune to \texttt{-O} stripping): zero rational error across all \texttt{Fraction} identities and pure-\texttt{Fraction} Theorem~5 monotonicity bounds ($b_0\dots b_9 \ge 0.019522 > 0.0195$ vs.\ $<0.00143$; $[2.5,\infty)$ margin $> 0.09106$); $|\mathrm{err}| \approx 5.07\times 10^{-38}$ at $\mu=8$ against $141$-term $c_0\dots c_{280}$ high-precision \texttt{Decimal} ($110$-digit working / $\sim 87$-digit $\lambda$ in main script; $150$-digit working / $\sim 78$-digit Borwein in stdlib verifier, comparator-limited by $c_{280}8^{280} \approx 2.8\times 10^{-37}$); strict Theorem~\ref{thm:finitetail} inequalities at branch boundaries ($5.858288\times 10^{-22} < 5.858294\times 10^{-22}$ at $\mu=1.8$, $8.610217\times 10^{-21} < 8.613574\times 10^{-21}$ at $\mu=5.5$); Theorem~\ref{thm:asymptotic} half-plane checks ($\mu=2+2i$ ratio $0.1073$; $2+i$ ratio $0.1790$); and Proposition~\ref{prop:imag} checks at $y=8,20,100$ ($100^6 e^{-5000}F(100i) \approx -16.016018$). On the tested $1{,}601$-point grid in $[0,8]$, observed IEEE-754 binary64 errors stay within $\sim 2\ \mathrm{ulp}$ ($7.50\times 10^{-17}$ in our NumPy/stdlib \texttt{math.fsum} implementations at $\mu=2.345$, max $3.61478\times 10^{-17}$ across the $12$ sampled drifts $\le 8.0$; $1.110\times 10^{-16}$ in an independent \texttt{math.fsum} audit; $1.022\times 10^{-16}$ off-grid). Illustrative timing at $\mu=3.5$ ($1{,}000$ vs.\ $20$ calls) measures $18.41 \pm 2.46\ \mu\mathrm{s/eval}$ vs.\ $11.04 \pm 0.37\ \mathrm{ms/eval}$ ($600\times$) against an unoptimized $56\times 56$ ($k_{\max}=120$) Gauss--Legendre baseline. Automated tooling (Antigravity for scripting/formatting; OpenAI Codex CLI \texttt{gpt-6.2-sol} and Claude Code CLI \texttt{claude-opus-5-5} for pre-submission checks) functioned strictly as verification aids with all checks reproduced deterministically.
 
 \begin{figure}[ht]
 \centering
@@ -227,7 +240,7 @@ $|\mu|$ & Hybrid $\operatorname{Var}(RS_1)$ & 2D GL ($64\times 64$) & $|\text{Hy
 \end{table}
 
 \section*{Acknowledgments}
-This research was planned, authored, and verified by Steven Sanders (Universal Dojo Mathematical Research Lab), who takes full responsibility for all proofs and text. Following COPE and Wiley guidelines on AI tools, non-human systems are credited here rather than as co-authors: Antigravity (Google DeepMind) assisted with symbolic scripting, formatting, and drafting; pre-submission automated independent checks were conducted with OpenAI Codex CLI (\texttt{gpt-6.2-sol}) and Anthropic Claude Code CLI (\texttt{claude-opus-5-5}), which highlighted the 2013 prior-art overlap and prompted the rigorous proofs of Proposition~\ref{prop:imag} and Theorem~\ref{thm:finitetail}.
+This research was planned, authored, and verified by Steven Sanders (Universal Dojo Mathematical Research Lab), who takes full responsibility for all proofs and text. Following COPE and Wiley guidelines on AI tools, non-human systems are credited here rather than as co-authors: Antigravity (Google DeepMind) assisted with symbolic scripting, formatting, and drafting; pre-submission automated independent checks were conducted with OpenAI Codex CLI (\texttt{gpt-6.2-sol}) and Anthropic Claude Code CLI (\texttt{claude-opus-5-5}), which highlighted the 2013 prior-art overlap and prompted the rigorous proofs of Proposition~\ref{prop:imag}, Theorem~\ref{thm:finitetail}, and Theorem~\ref{thm:monotone}.
 
 \begin{thebibliography}{9}
 \bibitem{bs2002} Borodin, A. N., \& Salminen, P. (2002). \textit{Handbook of Brownian Motion --- Facts and Formulae} (2nd ed.), Part~II, \S1.15.8. Birkh\"auser.

@@ -2,7 +2,7 @@
   "metadata": {
     "author": "Steven Sanders (Universal Dojo Mathematical Research Lab)",
     "ai_assistance": "Antigravity (Google DeepMind) for verification scripting & drafting; OpenAI Codex CLI (gpt-6.2-sol) & Anthropic Claude Code CLI (claude-opus-5-5) for pre-submission automated checks",
-    "session_id": "9ae37a1e-0df8-4860-9e42-fdfbb16278b7"
+    "precision_profile": "110-digit Decimal working (~87d lambda) with 141 Taylor terms c_0..c_280; pure Fraction Theorems 1, 2, 4, 5"
   },
   "constants_50d": {
     "ln2": "0.69314718055994530941723212145817656807550013436025",
@@ -79,7 +79,7 @@
   },
   "theorem2_verification_flags": {
     "girsanov_hermite_m0_to_8_exact": true,
-    "n1_sum_rule_m2_to_25_exact": true
+    "n1_sum_rule_m2_to_60_exact": true
   },
   "theorem2_taylor_table_m0_to_25": [
     {
@@ -1292,6 +1292,16 @@
         "ratio": 0.17899042334245122
       }
     ],
+    "thm5_strict_monotonicity": {
+      "region0_min_bernstein_lower": 0.019522178657454644,
+      "region0_tail_upper": 0.0014284337527871393,
+      "region0_margin": 0.018093744904667503,
+      "region1_c5_rational": "13055/6912",
+      "region1_ub_r3_x2": 0.03966247351974223,
+      "region1_ub_e5_x2": 0.019276088544812508,
+      "region1_margin_x2": 0.09106143793544526,
+      "region1_pure_fraction_margin_lower": 0.09106138192638429
+    },
     "hybrid_decimal_audit": {
       "1.8": {
         "hybrid": 0.4032579669613428,
@@ -1493,12 +1503,12 @@
       }
     ],
     "benchmark": {
-      "hybrid_us_per_call": 18.490292131900787,
-      "hybrid_us_std": 4.888226423082859,
-      "gl_precomputed_56x120_us_per_call": 11107.231175992638,
-      "gl_precomputed_56x120_us_std": 396.9322456231768,
+      "hybrid_us_per_call": 18.41119071468711,
+      "hybrid_us_std": 2.4638680201608643,
+      "gl_precomputed_56x120_us_per_call": 11041.381291579455,
+      "gl_precomputed_56x120_us_std": 369.0451625341734,
       "gl_56x120_vs_hybrid_diff_at_mu3_5": 2.3148150063434514e-14,
-      "speedup_factor": 600.7060946770895,
+      "speedup_factor": 599.7103317587952,
       "environment": {
         "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
         "machine": "arm64",

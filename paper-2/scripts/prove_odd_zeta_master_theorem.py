@@ -35,9 +35,13 @@ from numpy.polynomial.legendre import leggauss
 
 getcontext().prec = 110
 
-BASE_DIR = pathlib.Path(__file__).resolve().parent.parent
-OUT_DIR = BASE_DIR / "results"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
+DEFAULT_OUT_DIR = pathlib.Path(__file__).resolve().parent.parent / "results"
+
+
+def check(cond: bool, msg: str = "Verification check failed") -> None:
+    """Runtime check that cannot be stripped by `python3 -O`."""
+    if not cond:
+        raise RuntimeError(msg)
 
 
 # =============================================================================
@@ -140,18 +144,18 @@ def verify_theorem1_direct_ibp() -> dict:
             )
             for p in (2, 0, -2, -4)
         }
-        assert b0[2] == 0 and b0[0] == 0 and b0[-2] == 0, f"Unexpected nonzero u=0 at k={k}: {b0}"
+        check(b0[2] == 0 and b0[0] == 0 and b0[-2] == 0, f"Unexpected nonzero u=0 at k={k}: {b0}")
         expected_m4 = 2 * ((Fraction(1, k) - Fraction(1, k + 1)) - (Fraction(1, k * k) - Fraction(1, (k + 1) ** 2)))
-        assert b0[-4] == expected_m4, f"u=0 mu^-4 mismatch at k={k}"
+        check(b0[-4] == expected_m4, f"u=0 mu^-4 mismatch at k={k}")
         for p in (2, 0, -2, -4):
             running_u0[p] += b0[p]
         expected_partial = 2 * (-Fraction(1, k + 1) + Fraction(1, (k + 1) ** 2))
-        assert running_u0[-4] == expected_partial
+        check(running_u0[-4] == expected_partial, f"u=0 partial telescoping mismatch at k={k}")
     print("  [PASS] u=0 boundaries vanish at mu^{+2}, mu^0, mu^{-2} and telescope exactly at mu^{-4} for k=1..30.")
 
     # 1b. Verify u=1 (k=1 upper endpoint of Q1_minus)
     b_u1 = {p: 2 * A4_coeffs(Q1_minus(1), Fraction(1))[p] for p in (2, 0, -2, -4)}
-    assert b_u1 == {2: Fraction(0), 0: Fraction(1, 2), -2: Fraction(-1, 2), -4: Fraction(1, 2)}
+    check(b_u1 == {2: Fraction(0), 0: Fraction(1, 2), -2: Fraction(-1, 2), -4: Fraction(1, 2)}, f"u=1 boundary mismatch: {b_u1}")
     print("  [PASS] u=1 (n=1) boundary equals exact asymptote (1/2)*(1 - mu^{-2} + mu^{-4}).")
 
     # 1c. Verify all 14 closed-form boundary derivative formulas in a=n-1, b=n+1
@@ -167,20 +171,20 @@ def verify_theorem1_direct_ibp() -> dict:
         q2a = Q2_a(k)
         q2b = Q2_b(k)
 
-        assert poly_eval(q1p, u) == 0
-        assert poly_eval(q1m, u) == 0
-        assert poly_eval(poly_deriv(q1p), u) == Fraction(-1, n * a * a)
-        assert poly_eval(poly_deriv(q1m), u) == Fraction(-1, n * b * b)
-        assert poly_eval(poly_deriv(poly_deriv(q1p)), u) == Fraction(4, a**3)
-        assert poly_eval(poly_deriv(poly_deriv(q1m)), u) == Fraction(-4, b**3)
-        assert poly_eval(poly_deriv(poly_deriv(poly_deriv(q1p))), u) == Fraction(2 * n * (n * n - 3), a**4)
-        assert poly_eval(poly_deriv(poly_deriv(poly_deriv(q1m))), u) == Fraction(2 * n * (n * n - 3), b**4)
-        assert poly_eval(q2a, u) == Fraction(1, n * n * a)
-        assert poly_eval(q2b, u) == Fraction(1, n * n * b)
-        assert poly_eval(poly_deriv(q2a), u) == Fraction(-2, n * a * a)
-        assert poly_eval(poly_deriv(poly_deriv(q2a)), u) == Fraction(-2 * b, a * a)
-        assert poly_eval(poly_deriv(q2b), u) == Fraction(2, n * b * b)
-        assert poly_eval(poly_deriv(poly_deriv(q2b)), u) == Fraction(-2 * a, b * b)
+        check(poly_eval(q1p, u) == 0, f"q1p(1/n) != 0 at n={n}")
+        check(poly_eval(q1m, u) == 0, f"q1m(1/n) != 0 at n={n}")
+        check(poly_eval(poly_deriv(q1p), u) == Fraction(-1, n * a * a), f"q1p'(1/n) mismatch at n={n}")
+        check(poly_eval(poly_deriv(q1m), u) == Fraction(-1, n * b * b), f"q1m'(1/n) mismatch at n={n}")
+        check(poly_eval(poly_deriv(poly_deriv(q1p)), u) == Fraction(4, a**3), f"q1p''(1/n) mismatch at n={n}")
+        check(poly_eval(poly_deriv(poly_deriv(q1m)), u) == Fraction(-4, b**3), f"q1m''(1/n) mismatch at n={n}")
+        check(poly_eval(poly_deriv(poly_deriv(poly_deriv(q1p))), u) == Fraction(2 * n * (n * n - 3), a**4), f"q1p'''(1/n) mismatch at n={n}")
+        check(poly_eval(poly_deriv(poly_deriv(poly_deriv(q1m))), u) == Fraction(2 * n * (n * n - 3), b**4), f"q1m'''(1/n) mismatch at n={n}")
+        check(poly_eval(q2a, u) == Fraction(1, n * n * a), f"q2a(1/n) mismatch at n={n}")
+        check(poly_eval(q2b, u) == Fraction(1, n * n * b), f"q2b(1/n) mismatch at n={n}")
+        check(poly_eval(poly_deriv(q2a), u) == Fraction(-2, n * a * a), f"q2a'(1/n) mismatch at n={n}")
+        check(poly_eval(poly_deriv(poly_deriv(q2a)), u) == Fraction(-2 * b, a * a), f"q2a''(1/n) mismatch at n={n}")
+        check(poly_eval(poly_deriv(q2b), u) == Fraction(2, n * b * b), f"q2b'(1/n) mismatch at n={n}")
+        check(poly_eval(poly_deriv(poly_deriv(q2b)), u) == Fraction(-2 * a, b * b), f"q2b''(1/n) mismatch at n={n}")
 
         bn = {
             p: 2
@@ -199,7 +203,7 @@ def verify_theorem1_direct_ibp() -> dict:
             -2: Fraction(8 * (5 * n * n + 3), n * d**3),
             -4: Fraction(16 * n * (-n**4 + 6 * n * n + 3), d**4),
         }
-        assert bn == expected, f"Mismatch at k={k} (n={n})"
+        check(bn == expected, f"Mismatch at k={k} (n={n})")
         if n <= 13:
             paired_sample.append(
                 {
@@ -217,24 +221,24 @@ def verify_theorem1_direct_ibp() -> dict:
         d = n * n - 1
         t_m2 = Fraction(4 * n * (-n**4 + 6 * n * n + 3), d**4)
         g_m2 = lambda j: Fraction(2 * j * j - 1, 8 * (j**4))
-        assert t_m2 == g_m2(k + 1) - g_m2(k)
+        check(t_m2 == g_m2(k + 1) - g_m2(k), f"t_-2 mismatch at k={k}")
 
         t_m1 = Fraction(4 * (5 * n * n + 3), n * d**3) - Fraction(4 * n * (-n**4 + 6 * n * n + 3), n * n * d**3)
-        assert t_m1 == Fraction(4 * n, d**2) == Fraction(1, 4 * k * k) - Fraction(1, 4 * (k + 1) ** 2)
+        check(t_m1 == Fraction(4 * n, d**2) == Fraction(1, 4 * k * k) - Fraction(1, 4 * (k + 1) ** 2), f"t_-1 mismatch at k={k}")
 
         t_0 = (
             Fraction(8, n**3 * d**2)
             - Fraction(4 * (5 * n * n + 3), n**3 * d**2)
             + Fraction(2 * n * (-n**4 + 6 * n * n + 3), n**4 * d**2)
         )
-        assert t_0 == Fraction(2, n**3) + Fraction(4, n * d) - Fraction(8 * n, d**2)
+        check(t_0 == Fraction(2, n**3) + Fraction(4, n * d) - Fraction(8 * n, d**2), f"t_0 mismatch at k={k}")
 
         t_1 = (
             -Fraction(8, n**5 * d)
             + Fraction(2 * (5 * n * n + 3), n**5 * d)
             - Fraction(2 * n * (-n**4 + 6 * n * n + 3), 3 * n**6 * d)
         )
-        assert t_1 == Fraction(4, n**5) - Fraction(2, n**3) + Fraction(8, 3 * n * d)
+        check(t_1 == Fraction(4, n**5) - Fraction(2, n**3) + Fraction(8, 3 * n * d), f"t_1 mismatch at k={k}")
     print("  [PASS] All 4 mu->0+ telescoping & partial-fraction identities (x^-2, x^-1, x^0, x^1) verified for k=1..20.")
 
     # 1d. Unpaired j=K boundary remainder decay
@@ -278,10 +282,10 @@ def extract_partial_fractions(
                     continue
                 for r in range(j + 1):
                     p_den = r - neg_pow + 1
-                    assert p_den < 0
+                    check(p_den < 0, f"Expected p_den < 0, got {p_den}")
                     for m in range(j - r + 1):
                         pow_v = r + m - neg_pow + 1
-                        assert pow_v <= -1
+                        check(pow_v <= -1, f"Expected pow_v <= -1, got {pow_v}")
                         coeff = (
                             mult_f
                             * esign
@@ -305,9 +309,9 @@ def sum_partial_fraction_general(pf_terms: dict[tuple[int, int], Fraction]) -> d
     """
     basis: dict[str, Fraction] = defaultdict(Fraction)
     p1 = {xe: pf_terms.get((xe, 1), Fraction(0)) for xe in (-1, 0, 1, 2)}
-    assert sum(p1.values()) == 0, f"p=1 coefficients do not sum to 0: {p1}"
+    check(sum(p1.values()) == 0, f"p=1 coefficients do not sum to 0: {p1}")
     coeff_odd = p1[-1] + p1[1]
-    assert coeff_odd + (p1[0] + p1[2]) == 0
+    check(coeff_odd + (p1[0] + p1[2]) == 0, "p=1 parity sum mismatch")
     basis["const"] += (-1) * p1[1] + Fraction(-1, 2) * p1[2]
     basis["ln2"] += coeff_odd
 
@@ -393,7 +397,7 @@ def compute_M2m_exact(m: int) -> dict[str, Fraction]:
                 for r in range(j + 1):
                     pw = r - neg_pow + 1
                     rhs += Fraction(p_mult) * cj * math.comb(j, r) * ((-Fraction(2 * k)) ** (j - r)) * (u1**pw - u0**pw) / pw
-        assert lhs == rhs, f"PF verification failed at m={m}, k={k}"
+        check(lhs == rhs, f"PF verification failed at m={m}, k={k}")
     return sum_partial_fraction_general(pf)
 
 
@@ -415,12 +419,12 @@ def verify_theorem2_cross_check() -> tuple[list[dict], list[dict]]:
     M_list = []
     for m in range(0, 9):
         bm = compute_M2m_exact(m)
-        # Assert ZERO even zetas and ZERO odd zetas from even poles!
+        # Check ZERO even zetas and ZERO odd zetas from even poles!
         for k in bm:
-            assert not k.startswith("zeta_"), f"Unexpected even zeta / pole at m={m}: {k}={bm[k]}"
+            check(not k.startswith("zeta_"), f"Unexpected even zeta / pole at m={m}: {k}={bm[k]}")
         odd_fac = Fraction(double_factorial(2 * m - 1)) if m >= 1 else Fraction(1)
-        assert bm.get("const", Fraction(0)) == odd_fac, f"const mismatch at m={m}"
-        assert bm.get("ln2", Fraction(0)) == Fraction(-4 * (2 * m + 3), 3) * odd_fac, f"ln2 mismatch at m={m}"
+        check(bm.get("const", Fraction(0)) == odd_fac, f"const mismatch at m={m}")
+        check(bm.get("ln2", Fraction(0)) == Fraction(-4 * (2 * m + 3), 3) * odd_fac, f"ln2 mismatch at m={m}")
         M_list.append(bm)
     print("  [PASS] M_{2m} for m=0..8: ZERO even zetas, ZERO even-pole odd zetas, exact const=(2m-1)!! and ln2 laws!")
 
@@ -435,17 +439,17 @@ def verify_theorem2_cross_check() -> tuple[list[dict], list[dict]]:
                 cm[k] += w * v
         cm = {k: v for k, v in cm.items() if v != 0}
         if m == 0:
-            assert cm == {"const": Fraction(1), "ln2": Fraction(-4), "lam_3": Fraction(2)}
+            check(cm == {"const": Fraction(1), "ln2": Fraction(-4), "lam_3": Fraction(2)}, f"m=0 mismatch: {cm}")
         elif m == 1:
-            assert cm == {"ln2": Fraction(-4, 3), "lam_3": Fraction(-1), "lam_5": Fraction(2)}
+            check(cm == {"ln2": Fraction(-4, 3), "lam_3": Fraction(-1), "lam_5": Fraction(2)}, f"m=1 mismatch: {cm}")
         else:
-            assert "const" not in cm, f"Rational leak at m={m}: {cm.get('const')}"
-            assert "ln2" not in cm, f"ln2 leak at m={m}: {cm.get('ln2')}"
+            check("const" not in cm, f"Rational leak at m={m}: {cm.get('const')}")
+            check("ln2" not in cm, f"ln2 leak at m={m}: {cm.get('ln2')}")
             for j in range(1, m + 2):
                 lkey = f"lam_{2*j+1}"
-                assert cm.get(lkey, Fraction(0)) == gamma_closed(m, j), f"Mismatch at m={m}, j={j}"
+                check(cm.get(lkey, Fraction(0)) == gamma_closed(m, j), f"Mismatch at m={m}, j={j}")
             # Verify no extra keys exist
-            assert set(cm.keys()).issubset({f"lam_{2*j+1}" for j in range(1, m + 2)})
+            check(set(cm.keys()).issubset({f"lam_{2*j+1}" for j in range(1, m + 2)}), f"Extra keys at m={m}: {cm.keys()}")
         c_symbolic.append(cm)
         if m <= 6:
             terms_str = ", ".join(f"{k}:{str(v)}" for k, v in sorted(cm.items()))
@@ -453,15 +457,15 @@ def verify_theorem2_cross_check() -> tuple[list[dict], list[dict]]:
 
     print("  [PASS] c_{2m} (m=0..8) from Girsanov-Hermite matches 3-binomial formula gamma_{m,j} with ZERO error!")
 
-    # Verify exact n=1 nullification sum_{j=1}^{m+1} gamma_{m,j} == 0 for m=2..25
-    for m in range(2, 26):
-        assert sum(gamma_closed(m, j) for j in range(1, m + 2)) == 0
-    print("  [PASS] Exact n=1 sum-rule nullification sum_j gamma_{m,j} == 0 verified for m=2..25.")
+    # Verify exact n=1 nullification sum_{j=1}^{m+1} gamma_{m,j} == 0 for m=2..60
+    for m in range(2, 61):
+        check(sum(gamma_closed(m, j) for j in range(1, m + 2)) == 0, f"n=1 sum rule failed at m={m}")
+    print("  [PASS] Exact n=1 sum-rule nullification sum_j gamma_{m,j} == 0 verified for m=2..60.")
     return M_list, c_symbolic
 
 
 # =============================================================================
-# PART 3: 50-DIGIT DECIMAL TABLE & MICROSECOND HYBRID EVALUATOR
+# PART 3: 110-DIGIT (~87D LAMBDA) DECIMAL TABLE & MICROSECOND HYBRID EVALUATOR
 # =============================================================================
 def dec_ln2() -> Decimal:
     s = Decimal(0)
@@ -495,7 +499,7 @@ def frac_to_dec(fr: Fraction) -> Decimal:
 
 
 def build_taylor_table() -> tuple[list[dict], list[float], list[Decimal], Decimal, dict[int, Decimal]]:
-    print("\n[3/5] Computing High-Precision Decimal Odd-Zeta & c_{2m} Tables (m=0..140; reporting m=0..25)...")
+    print("\n[3/5] Computing 110d (~87d lambda) Decimal Odd-Zeta & c_{2m} Tables (c_0..c_280; reporting m=0..25)...")
     ln2_d = dec_ln2()
     lam_d: dict[int, Decimal] = {}
     for j in range(1, 142):
@@ -547,6 +551,10 @@ def build_taylor_table() -> tuple[list[dict], list[float], list[Decimal], Decima
 
 def eval_series_terms(mu: float, n_start: int = 3, n_max: int = 50001, include_tail: bool = True) -> float:
     """Direct evaluation of the odd-n series sum_{n >= n_start, odd}^{n_max} + 2-order O(L^-6) tail."""
+    if not math.isfinite(mu) or mu == 0.0:
+        raise ValueError(f"eval_series_terms requires finite non-zero mu (got {mu!r}); use var_rs_exact_hybrid near 0.")
+    if n_start < 3 or n_start % 2 == 0 or n_max < n_start or n_max % 2 == 0:
+        raise ValueError(f"eval_series_terms requires odd integers 3 <= n_start <= n_max (got n_start={n_start}, n_max={n_max}).")
     ns = np.arange(n_start, n_max + 1, 2, dtype=np.float64)
     n2 = ns * ns
     d = n2 - 1.0
@@ -565,7 +573,14 @@ def eval_series_terms(mu: float, n_start: int = 3, n_max: int = 50001, include_t
 
 
 def master_one_line_acc(mu: float, n_max: int = 50001) -> float:
-    """Evaluate Theorem 1 directly via vectorized odd-n sum + 2-term Euler-Maclaurin tail (O(L^-6))."""
+    """
+    Evaluate Theorem 1 directly via vectorized odd-n sum + 2-term Euler-Maclaurin tail (O(L^-6)).
+    Numerically stable direct-series domain is |mu| >= 1.5; for small |mu| use var_rs_exact_hybrid.
+    """
+    if not math.isfinite(mu):
+        raise ValueError(f"master_one_line_acc requires finite mu (got {mu!r}).")
+    if n_max < 3 or n_max % 2 == 0:
+        raise ValueError(f"master_one_line_acc requires odd integer n_max >= 3 (got {n_max}).")
     if mu == 0.0:
         return 1.0 - 4.0 * math.log(2.0) + 1.75 * 1.2020569031595942854
     mu2 = mu * mu
@@ -575,10 +590,13 @@ def master_one_line_acc(mu: float, n_max: int = 50001) -> float:
 
 def var_rs_exact_hybrid(mu: float, c_floats: list[float]) -> float:
     """
-    Hybrid binary64 evaluator across real drift (max binary64 error < 1e-16 on [0, 8]):
+    Hybrid binary64 evaluator across real drift (observed ~2 ulp vs 141-term 110d Decimal:
+    max 7.50e-17 across the 1,601-pt [0, 8] grid and 1.022e-16 off-grid):
       - |mu| < 1.8: Exact Odd-Zeta Taylor polynomial (c_0..c_50)
       - |mu| >= 1.8: Theorem 1 odd-n series with two-term L^-2 + L^-4 tail (< 1e-20 truncation)
     """
+    if not math.isfinite(mu):
+        raise ValueError(f"var_rs_exact_hybrid requires finite mu (got {mu!r}).")
     amu = abs(mu)
     if amu < 1.8:
         mu2 = amu * amu
@@ -658,7 +676,7 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
             v_dec = eval_taylor_decimal(Decimal.from_float(mu), c_decs, imag=False)
             diff_dec = float(abs(Decimal.from_float(v_hyb) - v_dec))
             max_hybrid_dec_diff = max(max_hybrid_dec_diff, diff_dec)
-            assert diff_dec < 2e-16, f"Hybrid vs 141-term Decimal exceeded 2e-16 at mu={mu}: {diff_dec}"
+            check(diff_dec < 2e-16, f"Hybrid vs 141-term Decimal exceeded 2e-16 at mu={mu}: {diff_dec}")
 
         # Direct-series remainder R(mu) = sum_{n>=3 odd} S_n(mu) + tail (zero cancellation with prefix!)
         rem_dir = eval_series_terms(mu, n_start=3, n_max=50001, include_tail=True) if mu > 0 else float("nan")
@@ -682,8 +700,8 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
             + (f" | |h-dec|={diff_dec:.2e}" if diff_dec is not None else "")
         )
         if mu >= 0.5:
-            assert diff_o_gl < 1e-10
-        assert diff_h_gl < 1e-12
+            check(diff_o_gl < 1e-10, f"1-line vs GL exceeded 1e-10 at mu={mu}: {diff_o_gl}")
+        check(diff_h_gl < 1e-12, f"Hybrid vs GL exceeded 1e-12 at mu={mu}: {diff_h_gl}")
 
     # Check specific hybrid boundaries + 1,601-point dense binary64 grid on [0, 8]:
     hybrid_dec_audit = {}
@@ -692,7 +710,7 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
         v_d = eval_taylor_decimal(Decimal.from_float(mu), c_decs, imag=False)
         err = float(abs(Decimal.from_float(v_h) - v_d))
         hybrid_dec_audit[str(mu)] = {"hybrid": v_h, "dec_truth_30d": f"{v_d:.30f}", "abs_err_binary64": err}
-        assert err < 2e-16, f"Hybrid boundary err exceeded 2e-16 at mu={mu}: {err}"
+        check(err < 2e-16, f"Hybrid boundary err exceeded 2e-16 at mu={mu}: {err}")
 
     dense_max_err = 0.0
     dense_worst_mu = 0.0
@@ -704,8 +722,8 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
         if err_b64 > dense_max_err:
             dense_max_err = err_b64
             dense_worst_mu = mu_f
-    assert dense_max_err < 1e-16, f"Dense binary64 max err exceeded 1e-16: {dense_max_err} at mu={dense_worst_mu}"
-    print(f"  [PASS] 1,601-pt dense binary64 max |err vs 141-term 110d Decimal| on [0,8] = {dense_max_err:.3e} (at mu={dense_worst_mu:.4f})")
+    check(dense_max_err < 1e-16, f"Dense binary64 max err exceeded 1e-16: {dense_max_err} at mu={dense_worst_mu}")
+    print(f"  [PASS] 1,601-pt dense binary64 max |err vs 141-term 110d (~87d lambda) Decimal| on [0,8] = {dense_max_err:.3e} (at mu={dense_worst_mu:.4f})")
 
     # Direct-series verification of Theorem 3: R(mu), E_5(mu), R(mu)/R_3(mu), and |E_5(mu)| <= 0.04*exp(-12/25 mu^2)
     asymp_check = []
@@ -716,8 +734,8 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
         r3 = (1.0 / 216.0 + 1.0 / (4.0 * mu**2) - 9.0 / (32.0 * mu**4)) * math.exp(-4.0 / 9.0 * mu**2)
         bound_tight = 0.04 * math.exp(-12.0 / 25.0 * mu**2)
         bound_thm = 2.0 * math.exp(-12.0 / 25.0 * mu**2)
-        assert abs(e5_direct) <= bound_tight, f"E5 exceeded tight bound at mu={mu}"
-        assert abs(e5_direct) <= bound_thm
+        check(abs(e5_direct) <= bound_tight, f"E5 exceeded tight bound at mu={mu}")
+        check(abs(e5_direct) <= bound_thm, f"E5 exceeded Theorem 3 bound at mu={mu}")
         ratio = r_direct / r3
         asymp_check.append(
             {
@@ -764,6 +782,9 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
         tail_iy = -Decimal(4) / (y4 * L_iy**2) + (-Decimal(4) / y2 + Decimal(8) / y4) / (L_iy**4)
         f_iy_scaled = (y_d**6) * (pref_scaled + sum_iy + tail_iy)
         err_16 = float(f_iy_scaled + Decimal(16))
+        check(abs(f_iy_scaled + Decimal(16)) < Decimal(2), f"Prop 3.1 leading constant failed at y={y_val}: {f_iy_scaled}")
+        if y_val >= 20:
+            check(abs((f_iy_scaled + Decimal(16)) * y2 + Decimal(160)) < Decimal(12000) / y2, f"Prop 3.1 -160/y^2 subleading check failed at y={y_val}: {f_iy_scaled}")
         prop31_checks.append({"y": y_val, "scaled_val": float(f_iy_scaled), "diff_from_minus16": err_16})
         print(f"  [Prop 3.1] y={y_val:3d}: y^6 e^(-y^2/2) F(iy) = {float(f_iy_scaled):.6f} (diff from -16 = {err_16:+.6f})")
 
@@ -773,15 +794,15 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
         d = n * n - 1
         c_m4 = Fraction(16 * n * (-n**4 + 6 * n**2 + 3), d**4)
         tel_m4 = (Fraction(-4, (n - 1)**2) + Fraction(8, (n - 1)**4)) - (Fraction(-4, (n + 1)**2) + Fraction(8, (n + 1)**4))
-        assert c_m4 == tel_m4
+        check(c_m4 == tel_m4, f"mu^-4 telescoping failed at n={n}")
         c_m2 = Fraction(8 * (5 * n**2 + 3), n * d**3) + Fraction(1, 2 * n**2) * c_m4
         tel_m2 = Fraction(4, (n - 1)**4) - Fraction(4, (n + 1)**4)
-        assert c_m2 == tel_m2
+        check(c_m2 == tel_m2, f"mu^-2 telescoping failed at n={n}")
     for m_p in range(0, 11):
         # Verify (13/2)(m+1)(m+2) - (2m^2 + 11m + 13) == (9/2)m^2 + (17/2)m
         lhs = Fraction(13, 2) * (m_p + 1) * (m_p + 2) - (2 * m_p * m_p + 11 * m_p + 13)
         rhs = Fraction(9 * m_p * m_p + 17 * m_p, 2)
-        assert lhs == rhs and lhs >= 0
+        check(lhs == rhs and lhs >= 0, f"Q_m majorant failed at m={m_p}")
         for n in (3, 5, 7, 11):
             d = n * n - 1
             exact_p = (
@@ -790,10 +811,10 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
                 + Fraction(4 * n * (-n**4 + 6 * n**2 + 3), d**4) / (math.factorial(m_p + 2) * n**(2 * m_p + 4))
             )
             Q_mn = (2 * m_p * m_p + 11 * m_p + 13) * n**4 - (4 * m_p * m_p + 14 * m_p + 6) * n**2 + (m_p + 1) * (2 * m_p + 1)
-            assert 0 < Q_mn < (2 * m_p * m_p + 11 * m_p + 13) * n**4
-            assert exact_p == Fraction(4 * Q_mn, math.factorial(m_p + 2) * n**(2 * m_p + 3) * d**4)
+            check(0 < Q_mn < (2 * m_p * m_p + 11 * m_p + 13) * n**4, f"Q_mn bounds failed at m={m_p}, n={n}")
+            check(exact_p == Fraction(4 * Q_mn, math.factorial(m_p + 2) * n**(2 * m_p + 3) * d**4), f"exact_p mismatch at m={m_p}, n={n}")
 
-    # Verify strict two-sided Theorem 4 bound at the three branch boundaries against 141-term 110-digit Decimal exact F(mu)
+    # Verify strict two-sided Theorem 4 bound at the three branch boundaries against 141-term 110d (~87d lambda) Decimal exact F(mu)
     thm4_bounds = []
     for mu_b, nmax_b in ((1.8, 3001), (3.0, 1201), (5.5, 201)):
         mu_d = Decimal(str(mu_b))
@@ -821,9 +842,9 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
             * (-Decimal("0.5") * mu2_d * (Decimal(1) - Decimal(1) / L2_d)).exp()
             / (((Decimal(1) - Decimal(1) / L2_d) ** 4) * (L2_d ** 3))
         )
-        assert Decimal(0) < res_dec < strict_upper_dec, (mu_b, nmax_b, res_dec, strict_upper_dec)
+        check(Decimal(0) < res_dec < strict_upper_dec, f"Theorem 4 bound failed at mu={mu_b}: {res_dec} vs {strict_upper_dec}")
         thm4_bounds.append({"mu": mu_b, "n_max": nmax_b, "residual": float(res_dec), "strict_upper_bound": float(strict_upper_dec), "ratio": float(res_dec / strict_upper_dec)})
-        print(f"  [Thm 4 Strict Bound (110d Decimal)] mu={mu_b}, N_max={nmax_b}: 0 < {res_dec:.6e} < {strict_upper_dec:.6e} (ratio={float(res_dec/strict_upper_dec):.6f})")
+        print(f"  [Thm 4 Strict Bound (110d/~87d Dec)] mu={mu_b}, N_max={nmax_b}: 0 < {res_dec:.6e} < {strict_upper_dec:.6e} (ratio={float(res_dec/strict_upper_dec):.6f})")
 
     # Verify Theorem 3 complex half-plane bound (5.2) on interior (2+1j) & boundary Re(mu^2)=0 (2+2j) points via complex math
     import cmath
@@ -838,9 +859,82 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
             coeff_c = 8.0 / (n**3 * d**2) + 8.0 * (5.0 * n2 + 3.0) / (mu2_c * n * d**3) + 16.0 * n * (-n2 * n2 + 6.0 * n2 + 3.0) / (mu4_c * d**4)
             e5_c += coeff_c * cmath.exp(-0.5 * mu2_c * (1.0 - 1.0 / n2))
         bound_c = 0.04 * math.exp(-12.0 / 25.0 * mu2_c.real)
-        assert abs(e5_c) <= bound_c
+        check(abs(e5_c) <= bound_c, f"Complex Theorem 3 bound failed at mu={mu_c}: {abs(e5_c)} > {bound_c}")
         complex_thm3.append({"mu": str(mu_c), "re_mu2": mu2_c.real, "abs_e5": abs(e5_c), "bound": bound_c, "ratio": abs(e5_c) / bound_c})
         print(f"  [Thm 3 Complex Check] mu={mu_c}, Re(mu^2)={mu2_c.real:+.1f}: |E5|={abs(e5_c):.4e} <= {bound_c:.4e} (ratio={abs(e5_c)/bound_c:.4f})")
+
+    # Theorem 5 exact rational-interval Bernstein certificate (Region [0, 2.5]) & Region [2.5, inf) proof (pure Fraction)
+    ln2_lo_f = Fraction(0)
+    for k_ln in range(30):
+        ln2_lo_f += Fraction(2, (2 * k_ln + 1) * (3 ** (2 * k_ln + 1)))
+    ln2_hi_f = ln2_lo_f + Fraction(2, (2 * 30 + 1) * (3 ** (2 * 30 + 1))) * Fraction(9, 8)
+    lam_iv_f = {}
+    for j_lam in range(1, 12):
+        s_lam = 2 * j_lam + 1
+        n_cut_f = 2001 if j_lam == 1 else 401
+        part_f = sum(Fraction(1, n_f ** s_lam) for n_f in range(1, n_cut_f + 1, 2))
+        lam_iv_f[s_lam] = (
+            part_f + Fraction(1, 2 * (s_lam - 1) * ((n_cut_f + 2) ** (s_lam - 1))),
+            part_f + Fraction(1, 2 * (s_lam - 1) * ((n_cut_f + 1) ** (s_lam - 1))),
+        )
+    d_iv_f = {
+        1: (
+            Fraction(-8, 3) * ln2_hi_f - 2 * lam_iv_f[3][1] + 4 * lam_iv_f[5][0],
+            Fraction(-8, 3) * ln2_lo_f - 2 * lam_iv_f[3][0] + 4 * lam_iv_f[5][1],
+        )
+    }
+    for m_iv in range(2, 11):
+        lo_m, hi_m = Fraction(0), Fraction(0)
+        for j_iv in range(1, m_iv + 2):
+            g_mj = gamma_closed(m_iv, j_iv) * (2 ** m_iv)
+            l_lo, l_hi = lam_iv_f[2 * j_iv + 1]
+            if g_mj >= 0:
+                lo_m += g_mj * l_lo
+                hi_m += g_mj * l_hi
+            else:
+                lo_m += g_mj * l_hi
+                hi_m += g_mj * l_lo
+        d_iv_f[m_iv] = (lo_m, hi_m)
+    bernstein_lo_f: list[Fraction] = []
+    for j_b in range(10):
+        b_lo_j = Fraction(0)
+        for k_b in range(j_b + 1):
+            c_jb = (k_b + 1) * (Fraction(5, 2) ** k_b) * Fraction(math.comb(j_b, k_b), math.comb(9, k_b))
+            b_lo_j += c_jb * d_iv_f[k_b + 1][0]
+        bernstein_lo_f.append(b_lo_j)
+    lam3_tail_elem_f = Fraction(8) * (Fraction(1, 27) + Fraction(1, 125) + Fraction(1, 144))
+    check(lam3_tail_elem_f < Fraction(42, 100), "lambda(3)-1 upper bound failed")
+    small_tail_ub_f = Fraction(42, 100) * (Fraction(5, 2) ** 10) / Fraction(math.factorial(10)) / (1 - Fraction(5, 22))
+    check(min(bernstein_lo_f) > Fraction(195, 10000) and small_tail_ub_f < Fraction(143, 100000), "Theorem 5 Region [0, 5/2] Bernstein cert failed")
+    check(min(bernstein_lo_f) - small_tail_ub_f > Fraction(18, 1000), "Theorem 5 Region [0, 5/2] margin < 0.018")
+    # Region 1: x >= 2.5 exact c5 and pure-Fraction margin checks (e^x > sum_{k=0}^{12} x^k / k!)
+    c5_frac = (
+        Fraction(8) * Fraction(25, 24)**2 / Fraction(625)
+        + Fraction(4) * Fraction(128, 25) * Fraction(25, 24)**3 / Fraction(25 * 5, 2)
+        + (Fraction(4) * Fraction(128, 25) * Fraction(25, 24)**3 / Fraction(25) + Fraction(4) * Fraction(25, 24)**4) / Fraction(25, 4)
+        + Fraction(8) * Fraction(25, 24)**4 / Fraction(125, 8)
+    )
+    check(c5_frac == Fraction(13055, 6912), f"c5 constant mismatch: {c5_frac}")
+    check(c5_frac * Fraction(9, 500) * Fraction(25, 4) == Fraction(2611, 12288), "Region 1 E5 constant mismatch")
+    exp_20_9_lo_f = sum((Fraction(20, 9) ** k / math.factorial(k) for k in range(13)), Fraction(0))
+    exp_12_5_lo_f = sum((Fraction(12, 5) ** k / math.factorial(k) for k in range(13)), Fraction(0))
+    ub_r3_x2_f = Fraction(1423, 3888) / exp_20_9_lo_f
+    ub_e5_x2_f = Fraction(2611, 12288) / exp_12_5_lo_f
+    check(Fraction(3, 20) - ub_r3_x2_f - ub_e5_x2_f > Fraction(9, 100), "Theorem 5 Region x>=5/2 pure-Fraction monotonicity failed")
+    thm5_cert = {
+        "region0_min_bernstein_lower": float(min(bernstein_lo_f)),
+        "region0_tail_upper": float(small_tail_ub_f),
+        "region0_margin": float(min(bernstein_lo_f) - small_tail_ub_f),
+        "region1_c5_rational": str(c5_frac),
+        "region1_ub_r3_x2": float(Fraction(1423, 3888)) * math.exp(-20.0 / 9.0),
+        "region1_ub_e5_x2": float(c5_frac * Fraction(9, 80)) * math.exp(-12.0 / 5.0),
+        "region1_margin_x2": 0.15 - float(Fraction(1423, 3888)) * math.exp(-20.0 / 9.0) - float(c5_frac * Fraction(9, 80)) * math.exp(-12.0 / 5.0),
+        "region1_pure_fraction_margin_lower": float(Fraction(3, 20) - ub_r3_x2_f - ub_e5_x2_f),
+    }
+    print(
+        f"  [Thm 5 Monotonicity Cert] [0,2.5] min_b={thm5_cert['region0_min_bernstein_lower']:.6f} > tail={thm5_cert['region0_tail_upper']:.6f}; "
+        f"[2.5,inf) x^2 F'(x) > {thm5_cert['region1_margin_x2']:.5f} (pure-Fraction >= {thm5_cert['region1_pure_fraction_margin_lower']:.5f}) > 0"
+    )
 
     # Pure-Python math.fsum binary64 max error check on the 1,601-pt grid (checking ~2 ulp sensitivity)
     fsum_max_err = 0.0
@@ -956,6 +1050,7 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
         "prop31_imaginary_axis_checks": prop31_checks,
         "thm4_strict_tail_bounds": thm4_bounds,
         "thm3_complex_half_plane_checks": complex_thm3,
+        "thm5_strict_monotonicity": thm5_cert,
         "hybrid_decimal_audit": hybrid_dec_audit,
         "theorem3_asymptotic_remainder": asymp_check,
         "complex_axis_divergence_check": {
@@ -981,9 +1076,9 @@ def verify_numerical_and_theorem3(c_floats: list[float], c_decs: list[Decimal]) 
     }
 
 
-def main() -> None:
+def main(out_dir: pathlib.Path | None = None) -> None:
     print("=" * 78)
-    print("THEOREM 1-3 PROOF & VERIFICATION ENGINE (ODD-ZETA MASTER IDENTITY)")
+    print("THEOREMS 1-5 & PROPOSITION 3.1 PROOF & VERIFICATION ENGINE")
     print("=" * 78)
     t1_res = verify_theorem1_direct_ibp()
     _, c_sym = verify_theorem2_cross_check()
@@ -999,7 +1094,7 @@ def main() -> None:
         "metadata": {
             "author": "Steven Sanders (Universal Dojo Mathematical Research Lab)",
             "ai_assistance": "Antigravity (Google DeepMind) for verification scripting & drafting; OpenAI Codex CLI (gpt-6.2-sol) & Anthropic Claude Code CLI (claude-opus-5-5) for pre-submission automated checks",
-            "session_id": "9ae37a1e-0df8-4860-9e42-fdfbb16278b7",
+            "precision_profile": "110-digit Decimal working (~87d lambda) with 141 Taylor terms c_0..c_280; pure Fraction Theorems 1, 2, 4, 5",
         },
         "constants_50d": {
             "ln2": str(ln2_d)[:52],
@@ -1011,13 +1106,15 @@ def main() -> None:
         "theorem1_direct_ibp_proof": t1_res,
         "theorem2_verification_flags": {
             "girsanov_hermite_m0_to_8_exact": True,
-            "n1_sum_rule_m2_to_25_exact": True,
+            "n1_sum_rule_m2_to_60_exact": True,
         },
         "theorem2_taylor_table_m0_to_25": c_rows,
         "sign_alternation_m1_to_25": alternates_1_to_25,
         "numerical_and_theorem3": num_res,
     }
-    out_path = OUT_DIR / "odd_zeta_master_results.json"
+    target_dir = DEFAULT_OUT_DIR if out_dir is None else pathlib.Path(out_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    out_path = target_dir / "odd_zeta_master_results.json"
     out_path.write_text(json.dumps(out, indent=2))
     print(f"[DONE] Wrote complete proof & verification output to {out_path}")
 
