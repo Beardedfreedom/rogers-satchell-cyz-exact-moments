@@ -51,6 +51,8 @@ def direct_remainder(mu: float, n_max: int = 3001) -> float:
     return float(np.sum((term0 + term2 + term4) * ex) + tail)
 
 
+def master_one_line_acc(mu: float, c_floats: list[float]) -> float:
+    amu = abs(mu)
     if amu < 1.8:
         mu2 = amu * amu
         val = 0.0
